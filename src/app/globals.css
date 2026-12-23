@@ -1,26 +1,217 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens: the royal plum light theme.
+ * A warm, limestone-tinted light ramp, near-black text and one laterite
+ * orange accent (the colour of Bengaluru's red earth). Text on the orange is
+ * dark ("on-accent"); accent-ink is the darker orange for text on light.
+ * "Ink" and "on-image" are for UI that sits over photos and panoramas.
+ */
+@theme {
+  --color-page: #fbf9f6;
+  --color-deep: #f3eeea;
+  --color-card: #ffffff;
+  --color-raised: #ece5e0;
+  --color-fg: #1f1a1e;
+  --color-fg2: #5a5057;
+  --color-muted: #6e6369;
+  --color-line: rgb(31 26 30 / 0.09);
+  --color-line-strong: rgb(31 26 30 / 0.18);
+  --color-accent: #5b2245;
+  --color-accent-ink: #5b2245;
+  --color-accent-soft: #efe3ea;
+  --color-on-accent: #ffffff;
+
+  --color-ink: #1f1a1e;
+  --color-on-image: #f8f6f1;
+  --color-on-image-2: rgb(248 246 241 / 0.82);
+
+  --color-paper: #f3eeea;
+  --color-paper-raised: #e9e1dc;
+  --color-paper-fg: #1f1a1e;
+  --color-paper-fg2: #5a5057;
+  --color-paper-line: rgb(31 26 30 / 0.12);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* No monospace on this site: small figures use Archivo with tabular numbers. */
+  --font-mono: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-page);
+  color: var(--color-fg);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
+}
+
+/*
+ * Display type: Archivo stretched wide. The width axis is the site's
+ * typographic idea, the way a 360° photo is stretched when laid flat.
+ * In the components layer, so Tailwind utilities (leading-*, tracking-*) can adjust them.
+ */
+@layer components {
+  .display {
+    --wdth: 125;
+    font-variation-settings: "wdth" var(--wdth);
+    font-weight: 560;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+  .display-tight {
+    --wdth: 112;
+    font-variation-settings: "wdth" var(--wdth);
+    font-weight: 540;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .display-wide {
+    --wdth: 125;
+    font-variation-settings: "wdth" var(--wdth);
+    font-weight: 560;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+}
+
+.font-mono,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* In the base layer, so a component can opt out with outline-none (the dropdown list). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/*
+ * Scrollbars: a slim graphite thumb on a plaster track that turns cobalt
+ * while held. Inner scrolling areas (dropdown lists) get a thinner version.
+ */
+/* Firefox only: Chrome ignores the ::-webkit-scrollbar rules below if these are set. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(31 26 30 / 0.35) var(--color-page);
+  }
+  .scroll-slim {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(31 26 30 / 0.25) transparent;
+  }
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-page);
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(31 26 30 / 0.28);
+  border: 3px solid var(--color-page);
+  border-radius: 999px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(31 26 30 / 0.5);
+}
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-accent);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 8px 0;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-card);
+  min-height: 32px;
+}
+textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+textarea::-webkit-scrollbar-thumb {
+  border-color: #fff;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* SplitText line masks keep descenders. */
+.line-mask {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* The range slider used by the day / evening panorama. */
+.range {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  height: 24px;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-line-strong);
+  border-radius: 2px;
+}
+.range::-moz-range-track {
+  height: 2px;
+  background: var(--color-line-strong);
+  border-radius: 2px;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -10px;
+  border-radius: 11px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 4px rgb(91 34 69 / 0.18);
+}
+.range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
