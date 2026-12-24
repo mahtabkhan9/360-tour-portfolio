@@ -29,7 +29,7 @@ export const HERO_PLACES = [
     yaw: 0.36,
     pitch: -6,
     label: "Above Cala dei Balcani",
-    meta: "Aerial · day",
+    meta: "Aerial, day",
     thumb: "/images/hero-4-coast-day.webp",
   },
   {

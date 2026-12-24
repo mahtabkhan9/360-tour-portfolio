@@ -6,7 +6,7 @@ export default function NotFound() {
     <section>
       <Container className="flex min-h-[80svh] flex-col justify-center pt-28 pb-20">
         <Bearing deg={404 % 360} size={28} className="text-fg" />
-        <h1 className="text-balance mt-8 display text-[clamp(44px,7vw,128px)] text-fg">
+        <h1 className="mt-6 text-[clamp(36px,4.6vw,60px)] leading-[1.05] text-fg">
           This place is not on the plan
         </h1>
         <p className="mt-5 max-w-[30rem] text-[17px] leading-7 text-fg2">The page may have moved. Start again from the home page or the work.</p>

@@ -14,7 +14,7 @@ const LAYERS = [PANOS.calaCourtyardDay, PANOS.calaCourtyardNight];
 export function DayEvening({ className = "" }: { className?: string }) {
   const [blend, setBlend] = useState(0.5);
   return (
-    <div className={`overflow-hidden rounded-[20px] border border-line bg-card ${className}`}>
+    <div className={`overflow-hidden rounded-[18px] border border-line bg-card ${className}`}>
       <div className="relative">
         <PanoViewer
           className="aspect-[4/5] w-full sm:aspect-[16/9]"
@@ -34,13 +34,13 @@ export function DayEvening({ className = "" }: { className?: string }) {
           style={{ left: `${blend * 100}%` }}
         >
           <span className="absolute top-1/2 left-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-ink/50 backdrop-blur-sm">
-            <span className="font-mono text-[11px] text-on-image">⇆</span>
+            <span className="text-[13px] font-semibold text-white">↔</span>
           </span>
         </div>
-        <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-[6px] border border-white/15 bg-ink/45 px-2 py-1 font-mono text-[12px] text-on-image backdrop-blur-md">
+        <span className="pointer-events-none absolute top-4 left-4 z-10 rounded-full bg-ink/60 px-3 py-1.5 text-[13px] font-medium text-white backdrop-blur-md">
           Evening
         </span>
-        <span className="pointer-events-none absolute top-4 right-4 z-10 rounded-[6px] border border-white/15 bg-ink/45 px-2 py-1 font-mono text-[12px] text-on-image backdrop-blur-md">
+        <span className="pointer-events-none absolute top-4 right-4 z-10 rounded-full bg-ink/60 px-3 py-1.5 text-[13px] font-medium text-white backdrop-blur-md">
           Day
         </span>
       </div>
@@ -48,7 +48,7 @@ export function DayEvening({ className = "" }: { className?: string }) {
         <button
           type="button"
           onClick={() => setBlend(0)}
-          className="inline-flex items-center gap-2 text-[14px] text-fg2 transition-colors duration-150 ease-calm hover:text-fg"
+          className="inline-flex items-center gap-2 text-[14px] font-medium text-fg2 transition-colors duration-150 ease-calm hover:text-fg"
         >
           <Sun size={16} strokeWidth={1.5} aria-hidden="true" />
           Day
@@ -68,7 +68,7 @@ export function DayEvening({ className = "" }: { className?: string }) {
         <button
           type="button"
           onClick={() => setBlend(1)}
-          className="inline-flex items-center gap-2 text-[14px] text-fg2 transition-colors duration-150 ease-calm hover:text-fg"
+          className="inline-flex items-center gap-2 text-[14px] font-medium text-fg2 transition-colors duration-150 ease-calm hover:text-fg"
         >
           Evening
           <Moon size={16} strokeWidth={1.5} aria-hidden="true" />

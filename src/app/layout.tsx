@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Archivo } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { CursorLabel } from "@/components/motion/CursorLabel";
 import { CONTACT, SITE } from "@/content/site";
 import "./globals.css";
 
-/** One family, two voices: Archivo at normal width for reading, stretched wide for display. */
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"], display: "swap" });
+/** One family for everything: Instrument Sans, a sober grotesque with a little character. */
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], display: "swap" });
 
 const description =
   "360° virtual tours and 3D property explorers in Bengaluru for sample flats, hotels and resorts, wedding venues, offices, campuses and heritage sites. Built by software engineers, owned by you.";
@@ -42,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf9f6",
+  themeColor: "#fafaf7",
   colorScheme: "light",
 };
 
@@ -63,11 +61,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${archivo.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${instrument.variable} antialiased`} suppressHydrationWarning>
       <body className="min-h-screen bg-page text-fg" suppressHydrationWarning>
         <a
           href="#main"
-          className="sr-only z-[90] rounded-full bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[90] rounded-[10px] bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>
@@ -76,10 +74,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <main id="main">{children}</main>
         <Footer />
-        <Suspense fallback={null}>
-          <SmoothScroll />
-        </Suspense>
-        <CursorLabel />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

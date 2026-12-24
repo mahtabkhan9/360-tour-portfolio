@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { Check } from "lucide-react";
 import { SECTORS } from "@/content/offer";
 import { ClosingCta, PageIntro } from "@/components/sections/shared";
-import { Container } from "@/components/ui/primitives";
+import { IndustryNav } from "@/components/industries/IndustryNav";
+import { Container, TextLink } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -21,52 +22,73 @@ export default function IndustriesPage() {
         intro="The camera work is the same everywhere. What changes is which spaces matter, who is looking and what you want them to do next."
       />
 
-      <nav aria-label="Industries on this page" className="sticky top-16 z-30 border-b border-line bg-page/92 backdrop-blur-md">
-        <Container className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
-          {SECTORS.map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className="shrink-0 rounded-[8px] px-3 py-2 text-[14px] leading-5 text-fg2 transition-colors duration-150 ease-calm hover:bg-raised hover:text-fg"
-            >
-              {s.name}
-            </a>
-          ))}
-        </Container>
-      </nav>
+      <IndustryNav />
 
       {SECTORS.map((s, i) => (
-        <section key={s.id} id={s.id} className={`scroll-mt-32 border-b border-line ${i % 2 ? "bg-deep" : ""}`}>
-          <Container className="grid items-start gap-10 py-20 sm:py-28 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
+        <section
+          key={s.id}
+          id={s.id}
+          aria-labelledby={`${s.id}-title`}
+          className={`scroll-mt-[132px] ${i % 2 ? "bg-deep" : ""} border-b border-line`}
+        >
+          <Container className="py-14 sm:py-20">
             <Reveal>
-              <h2 className="text-balance display-tight text-[clamp(32px,4vw,63px)] text-fg">{s.name}</h2>
-              <p className="mt-6 text-[17px] leading-7 text-fg">{s.problem}</p>
-              <p className="mt-4 text-[17px] leading-7 text-fg2">{s.answer}</p>
-              <ul className="mt-8 space-y-2.5">
-                {s.includes.map((x) => (
-                  <li key={x} className="flex gap-3 text-[15px] leading-6 text-fg2">
-                    <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-accent" />
-                    {x}
-                  </li>
-                ))}
-              </ul>
-              {s.proof ? (
-                <Link
-                  href={`/work/${s.proof.slug}`}
-                  className="mt-10 inline-flex text-[15px] text-fg transition-colors duration-150 ease-calm hover:text-accent-ink"
-                >
-                  {s.proof.label}
-                </Link>
-              ) : null}
+              <figure className="relative isolate overflow-hidden rounded-[20px] bg-ink">
+                <div className="relative aspect-[4/3] sm:aspect-[21/9]">
+                  <Image
+                    src={s.image}
+                    alt={s.imageAlt}
+                    fill
+                    sizes="(min-width: 1280px) 1200px, 100vw"
+                    className="object-cover"
+                    priority={i === 0}
+                  />
+                </div>
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgb(27_28_30/0.82))]" />
+                <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 p-6 sm:p-10">
+                  <div className="max-w-[40rem]">
+                    <h2 id={`${s.id}-title`} className="text-[clamp(30px,3.8vw,52px)] leading-[1.02] text-white">
+                      {s.name}
+                    </h2>
+                    <p className="mt-3 text-[17px] leading-6 text-white/85 sm:text-[19px] sm:leading-7">{s.short}</p>
+                  </div>
+                  <figcaption className="text-[12px] leading-4 text-white/60">{s.imageCaption}</figcaption>
+                </div>
+              </figure>
             </Reveal>
-            <Reveal index={1} className="lg:sticky lg:top-36">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[16px] border border-line bg-card">
-                <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" />
-              </div>
-              <p className="mt-3 text-[13px] leading-5 text-muted">
-                {s.imageCaption}
-              </p>
-            </Reveal>
+
+            <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-12">
+              <Reveal index={1} className="lg:col-span-4">
+                <h3 className="text-[14px] font-semibold text-muted">Why it matters</h3>
+                <p className="mt-3 text-[19px] leading-[30px] text-fg">{s.problem}</p>
+              </Reveal>
+              <Reveal index={2} className="lg:col-span-4">
+                <h3 className="text-[14px] font-semibold text-muted">What we do</h3>
+                <p className="mt-3 text-[17px] leading-7 text-fg2">{s.answer}</p>
+              </Reveal>
+              <Reveal index={3} className="lg:col-span-4">
+                <div className="rounded-[16px] border border-line bg-card p-6">
+                  <h3 className="text-[16px] font-semibold text-fg">In the tour</h3>
+                  <ul className="mt-4 space-y-3">
+                    {s.includes.map((x) => (
+                      <li key={x} className="flex items-start gap-3 text-[15px] leading-6 text-fg">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
+                          <Check size={12} strokeWidth={3} aria-hidden="true" />
+                        </span>
+                        {x}
+                      </li>
+                    ))}
+                  </ul>
+                  {s.proof ? (
+                    <div className="mt-6 border-t border-line pt-5">
+                      <TextLink href={`/work/${s.proof.slug}`} className="text-[14px]">
+                        {s.proof.label}
+                      </TextLink>
+                    </div>
+                  ) : null}
+                </div>
+              </Reveal>
+            </div>
           </Container>
         </section>
       ))}

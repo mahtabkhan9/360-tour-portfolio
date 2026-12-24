@@ -48,7 +48,7 @@ export function Bearing({ deg = 212, controlRef, size = 20, showValue = true, cl
         <circle cx="12" cy="12" r="1.75" fill="currentColor" />
       </svg>
       {showValue ? (
-        <span ref={textRef} className="tabular font-mono text-[12px] leading-4">
+        <span ref={textRef} className="tabular text-[12px] leading-4">
           {`${String(Math.round(deg) % 360).padStart(3, "0")}°`}
         </span>
       ) : null}

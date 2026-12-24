@@ -1,87 +1,74 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Check, Code2, Globe2, Languages, MoonStar, Rotate3d, Building2 } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
-import { Explainer } from "@/components/home/Explainer";
-import { ProcessLine } from "@/components/home/ProcessLine";
 import { DayEvening } from "@/components/pano/DayEvening";
-import { FaqList } from "@/components/sections/shared";
-import { WorkRail } from "@/components/home/WorkRail";
 import { ContactSection } from "@/components/contact/ContactSection";
-import { Container, TextLink } from "@/components/ui/primitives";
+import { FaqList, PriceFactors, ProcessSteps, ProjectCard } from "@/components/sections/shared";
+import { ButtonLink, Container, SectionHead, TextLink } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
-import { RevealText, ScrollFill } from "@/components/motion/Text";
 import { PROJECTS } from "@/content/projects";
 import { SECTORS, SERVICES } from "@/content/offer";
 import { TEAM } from "@/content/team";
 
-/**
- * The home page, in order: step inside a real tour → why it matters → who it
- * is for → the work → how it works → evening → what we make → who builds it →
- * how a project runs → questions → the contact form. Every section links to its full page.
- */
+const SERVICE_ICONS: Record<string, typeof Rotate3d> = {
+  tour: Rotate3d,
+  "day-evening": MoonStar,
+  explorer: Building2,
+  web: Code2,
+  languages: Languages,
+};
 
 export default function Home() {
-  const [founder] = TEAM;
+  const lead = TEAM[0];
   return (
     <>
       <Hero />
 
-      {/* Why it matters, as one statement that fills in as you read */}
-      <section>
-        <Container className="py-28 sm:py-40">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
-            <p className="text-[15px] leading-6 text-fg2">Why a tour</p>
-            <div>
-              <ScrollFill className="display-tight text-[clamp(30px,3.9vw,60px)] leading-[1.08] text-fg">
-                Most people decide whether a place is worth the trip from their phone. A tour puts the whole place on
-                that phone, room by room, so the people who do visit arrive already sure.
-              </ScrollFill>
-              <dl className="mt-16 grid max-w-[52rem] gap-8 border-t border-line-strong pt-8 sm:grid-cols-3">
-                {[
-                  ["46 + 41", "places in the day and night tours of one venue"],
-                  ["5", "languages in a single tour"],
-                  ["0", "platform subscriptions: you receive the files"],
-                ].map(([v, l]) => (
-                  <div key={l}>
-                    <dt className="sr-only">{l}</dt>
-                    <dd>
-                      <span className="display tabular block text-[clamp(40px,4vw,60px)] text-accent-ink">{v}</span>
-                      <span className="mt-3 block max-w-[16rem] text-[15px] leading-6 text-fg2">{l}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+      {/* Recent tours */}
+      <section aria-labelledby="work-title" className="border-t border-line bg-deep">
+        <Container className="py-20 sm:py-24">
+          <SectionHead
+            id="work-title"
+            title="Recent tours"
+            intro="Live tours and explorers we have built. Open one and walk through it, then ask us for examples close to your kind of place."
+            action={<TextLink href="/work">All work</TextLink>}
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {PROJECTS.map((p, i) => (
+              <ProjectCard key={p.slug} project={p} index={i} />
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* Who it is for: six kinds of place, plainly */}
-      <section className="pb-28 sm:pb-36">
-        <Container>
-          <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <RevealText className="display-tight max-w-[20ch] text-[clamp(30px,3.4vw,52px)] text-fg">
-              For places people choose from far away
-            </RevealText>
-            <TextLink href="/industries">All industries</TextLink>
-          </div>
-          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Industries */}
+      <section aria-labelledby="sectors-title">
+        <Container className="py-20 sm:py-24">
+          <SectionHead
+            id="sectors-title"
+            title="Made for places people choose from far away"
+            intro="Each kind of place needs different spaces shown and a different next step for the visitor."
+            action={<TextLink href="/industries">All industries</TextLink>}
+          />
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SECTORS.map((s, i) => (
               <Reveal as="li" key={s.id} index={i}>
-                <Link href={`/industries#${s.id}`} data-cursor="Open" className="group block">
-                  <div className="relative aspect-[3/2] overflow-hidden rounded-[16px] bg-raised">
+                <Link href={`/industries#${s.id}`} className="group block">
+                  <div className="relative aspect-[3/2] overflow-hidden rounded-[14px] bg-raised">
                     <Image
                       src={s.image}
-                      alt=""
+                      alt={s.imageAlt}
                       fill
-                      sizes="(min-width: 1024px) 440px, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                       className="object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 className="mt-5 text-[19px] font-medium leading-6 text-fg transition-colors duration-300 ease-calm group-hover:text-accent-ink">
+                  <h3 className="mt-4 flex items-center justify-between gap-3 text-[19px] text-fg">
                     {s.name}
+                    <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className="shrink-0 text-fg2 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-fg" />
                   </h3>
-                  <p className="mt-1.5 max-w-[26rem] text-[15px] leading-6 text-fg2">{s.short}</p>
+                  <p className="mt-1.5 text-[15px] leading-6 text-fg2">{s.short}</p>
                 </Link>
               </Reveal>
             ))}
@@ -89,153 +76,143 @@ export default function Home() {
         </Container>
       </section>
 
-      <WorkRail projects={PROJECTS} />
-
-      <Explainer />
-
-      {/* Day and evening */}
-      <section className="bg-deep">
-        <Container className="py-28 sm:py-36">
-          <div className="mb-14 grid items-end gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <RevealText className="display text-[clamp(44px,6.4vw,112px)] text-fg">
-              The same place
-              <br />
-              after sunset
-            </RevealText>
-            <div>
-              <p className="max-w-[28rem] text-[17px] leading-7 text-fg2">
-                A venue, a pool or a rooftop sells differently at night. We shoot the same points twice, so visitors see
-                both. Drag the line to move through the evening.
-              </p>
-              <div className="mt-6">
-                <TextLink href="/services#day-evening">About day and evening tours</TextLink>
+      {/* Services */}
+      <section aria-labelledby="services-title" className="border-t border-line bg-deep">
+        <Container className="py-20 sm:py-24">
+          <SectionHead id="services-title" title="What we build" action={<TextLink href="/services">All services</TextLink>} />
+          <div className="mt-10 grid gap-px overflow-hidden rounded-[16px] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((s, i) => {
+              const Icon = SERVICE_ICONS[s.id] ?? Globe2;
+              return (
+                <Reveal key={s.id} index={i} className="flex flex-col bg-card p-6 sm:p-7">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-accent-soft">
+                    <Icon size={22} strokeWidth={1.7} aria-hidden="true" className="text-accent-ink" />
+                  </span>
+                  <h3 className="mt-5 text-[20px] text-fg">{s.name}</h3>
+                  <p className="mt-2 text-[15px] leading-6 text-fg2">{s.line}</p>
+                  <ul className="mt-5 space-y-2">
+                    {s.points.slice(0, 3).map((pt) => (
+                      <li key={pt} className="flex gap-2.5 text-[14px] leading-5 text-fg">
+                        <Check size={16} strokeWidth={2.2} aria-hidden="true" className="mt-0.5 shrink-0 text-accent-ink" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              );
+            })}
+            <div className="flex flex-col justify-between gap-6 bg-fg p-6 text-page sm:p-7">
+              <div>
+                <h3 className="text-[20px]">Not sure what you need?</h3>
+                <p className="mt-2 text-[15px] leading-6 text-page/75">
+                  Tell us about the place and who should see it. We suggest the smallest tour that does the job.
+                </p>
               </div>
+              <ButtonLink href="/contact" className="self-start">
+                Ask us
+              </ButtonLink>
             </div>
           </div>
-          <Reveal>
-            <DayEvening />
-          </Reveal>
         </Container>
       </section>
 
-      {/* What we make */}
-      <section>
-        <Container className="py-28 sm:py-36">
-          <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <RevealText className="display text-[clamp(44px,6.4vw,112px)] text-fg">What we make</RevealText>
-            <TextLink href="/services">All services</TextLink>
+      {/* Day and evening: a live demo */}
+      <section aria-labelledby="evening-title">
+        <Container className="grid gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center lg:gap-14">
+          <div>
+            <h2 id="evening-title" className="text-[clamp(30px,3.4vw,44px)] text-fg">
+              The same place after sunset
+            </h2>
+            <p className="mt-4 text-[17px] leading-7 text-fg2">
+              A venue, a pool or a rooftop sells differently at night. We shoot the same points twice, so visitors see
+              both. Drag the slider, or drag the view to look around.
+            </p>
+            <TextLink href="/services#day-evening" className="mt-6">
+              About day and evening tours
+            </TextLink>
           </div>
-          <ul className="border-t border-line-strong">
-            {SERVICES.map((s) => (
-              <li key={s.id} className="border-b border-line-strong">
-                <Link
-                  href={`/services#${s.id}`}
-                  className="group relative grid gap-3 overflow-hidden py-7 sm:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_auto] sm:items-center sm:gap-10 sm:py-9"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 origin-bottom scale-y-0 bg-accent transition-transform duration-500 ease-calm group-hover:scale-y-100"
-                  />
-                  <span className="display-tight relative text-[clamp(28px,3.2vw,50px)] text-fg transition-[color,translate] duration-500 ease-calm group-hover:translate-x-4 group-hover:text-on-accent">
-                    {s.name}
-                  </span>
-                  <span className="relative max-w-[30rem] text-[16px] leading-[25px] text-fg2 transition-colors duration-500 ease-calm group-hover:text-on-accent">
-                    {s.line}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="relative hidden h-12 w-12 items-center justify-center rounded-full border border-line-strong text-fg transition-[border-color,color,translate] duration-500 ease-calm group-hover:-translate-x-4 group-hover:border-on-accent group-hover:text-on-accent sm:flex"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                      <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.4" />
-                    </svg>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <DayEvening />
+        </Container>
+      </section>
+
+      {/* Process and price */}
+      <section aria-labelledby="process-title" className="border-t border-line bg-deep">
+        <Container className="py-20 sm:py-24">
+          <SectionHead
+            id="process-title"
+            title="How a project runs"
+            intro="From the first message to a tour on your website. You see everything on a private link before it goes live."
+            action={<TextLink href="/process">Process and pricing</TextLink>}
+          />
+          <div className="mt-12">
+            <ProcessSteps />
+          </div>
+          <div className="mt-20 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+            <div>
+              <h3 className="text-[26px] text-fg">What decides the price</h3>
+              <p className="mt-3 text-[16px] leading-7 text-fg2">
+                Every quote lists the places the camera will stand, so you know exactly what you are paying for. These
+                are the things that change it.
+              </p>
+              <ButtonLink href="/contact" className="mt-6">
+                Get a written quote
+              </ButtonLink>
+            </div>
+            <PriceFactors />
+          </div>
         </Container>
       </section>
 
       {/* Who builds it */}
-      <section className="bg-deep">
-        <Container className="py-28 sm:py-36">
-          <div className="grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
-            <div>
-              <RevealText className="display text-balance text-[clamp(40px,5.4vw,92px)] text-fg">
-                Built by software engineers, not a camera rental
-              </RevealText>
-              <p className="mt-10 max-w-[34rem] text-[17px] leading-7 text-fg2">
-                Many tour vendors upload your photos to a platform and charge to keep them online. We write the tour
-                ourselves, so it loads fast, lives on your domain and sends every inquiry where your team works.
-              </p>
-              <dl className="mt-12 grid gap-8 sm:grid-cols-3">
-                {[
-                  ["Files, not a subscription", "The tour is a folder of images and code that runs from any static host."],
-                  ["Your domain, your data", "On your site or your own address, with visits and leads in your accounts."],
-                  ["Built for weak networks", "Panoramas are cut into tiles, so a phone loads only what it is looking at."],
-                ].map(([t, b]) => (
-                  <div key={t} className="border-t border-fg pt-5">
-                    <dt className="text-[16px] font-medium leading-6 text-fg">{t}</dt>
-                    <dd className="mt-2 text-[15px] leading-6 text-fg2">{b}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <Reveal className="self-end">
-              <figure>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-raised">
-                  <Image src={founder.photo} alt={`Portrait of ${founder.name}`} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
-                </div>
-                <figcaption className="mt-6">
-                  <p className="display-tight text-[28px] text-fg">{founder.name}</p>
-                  <p className="mt-1 text-[15px] leading-6 text-fg2">
-                    {founder.role}, {founder.school}
-                  </p>
-                  <p className="mt-4 text-[15px] leading-6 text-fg2">{founder.note}</p>
-                  <p className="mt-4 text-[14px] leading-5 text-muted">Before: {founder.background.join(", ")}</p>
-                  <div className="mt-6">
-                    <TextLink href="/about">About us</TextLink>
-                  </div>
-                </figcaption>
-              </figure>
-            </Reveal>
+      <section aria-labelledby="team-title">
+        <Container className="grid gap-10 py-20 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
+            <h2 id="team-title" className="text-[clamp(30px,3.4vw,44px)] text-fg">
+              Built by software engineers, not a tour platform
+            </h2>
+            <p className="mt-4 text-[17px] leading-7 text-fg2">
+              Most tour companies upload photos to a platform you rent every month. We write the tour as code, so it can
+              live on your domain, send leads to the tools your team already uses, and keep working without a
+              subscription.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {["Your domain or an embed in your own site", "Leads to email, WhatsApp or your CRM", "The files are handed over to you"].map((t) => (
+                <li key={t} className="flex gap-3 text-[16px] text-fg">
+                  <Check size={19} strokeWidth={2.2} aria-hidden="true" className="mt-0.5 shrink-0 text-accent-ink" />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
-        </Container>
-      </section>
-
-      {/* How a project runs */}
-      <section>
-        <Container className="py-28 sm:py-36">
-          <div className="mb-16 grid items-end gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <RevealText className="display text-balance text-[clamp(40px,5.4vw,92px)] text-fg">
-              You see everything before it goes live
-            </RevealText>
-            <div>
-              <p className="max-w-[28rem] text-[17px] leading-7 text-fg2">
-                The price follows the number of places, so we count them with you on a site walk before you get a quote.
-              </p>
-              <div className="mt-6">
-                <TextLink href="/process">Process and pricing</TextLink>
-              </div>
+          <Reveal className="flex flex-col gap-6 rounded-[16px] border border-line bg-card p-6 sm:flex-row sm:p-8">
+            <div className="relative h-40 w-32 shrink-0 overflow-hidden rounded-[12px] bg-raised">
+              <Image src={lead.photo} alt={lead.name} fill sizes="128px" className="object-cover" />
             </div>
-          </div>
-          <ProcessLine />
+            <div>
+              <p className="text-[20px] font-semibold text-fg">{lead.name}</p>
+              <p className="text-[15px] text-fg2">
+                {lead.role}, {lead.school}
+              </p>
+              <p className="mt-3 text-[15px] leading-6 text-fg2">{lead.note}</p>
+              <p className="mt-3 text-[14px] text-muted">Before: {lead.background.join(", ")}</p>
+              <TextLink href="/about" className="mt-4">
+                About us
+              </TextLink>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
       {/* Questions */}
-      <section className="bg-deep">
-        <Container className="py-28 sm:py-36">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-            <div>
-              <RevealText className="display text-[clamp(40px,5.4vw,92px)] text-fg">Questions</RevealText>
-              <div className="mt-8">
-                <TextLink href="/process#questions">All questions</TextLink>
-              </div>
-            </div>
-            <FaqList limit={4} />
+      <section aria-labelledby="faq-title" className="border-t border-line bg-deep">
+        <Container className="grid gap-10 py-20 sm:py-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+          <div>
+            <h2 id="faq-title" className="text-[clamp(30px,3.4vw,44px)] text-fg">
+              Questions clients ask
+            </h2>
+            <p className="mt-4 text-[17px] leading-7 text-fg2">Anything else, ask us directly.</p>
           </div>
+          <FaqList limit={6} />
         </Container>
       </section>
 

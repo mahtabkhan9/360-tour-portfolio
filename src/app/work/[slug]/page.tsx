@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { PROJECTS, getProject } from "@/content/projects";
 import { ClosingCta } from "@/components/sections/shared";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui/primitives";
+import { ButtonLink, Container, Tag } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { TourEmbed } from "@/components/work/TourEmbed";
 import { CasePano } from "@/components/work/CasePano";
@@ -34,36 +35,31 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <>
-      {/* Intro: the live panorama when we have one, the cover otherwise */}
-      <section className="px-3 pt-[76px] sm:px-4">
-        <div className="relative h-[72svh] min-h-[520px] w-full overflow-hidden rounded-[24px] bg-ink">
-          {p.pano ? (
-            <CasePano pano={p.pano} yaw={p.panoYaw ?? 0.5} label={p.name} poster={p.cover} />
-          ) : (
-            <Image src={p.cover} alt={p.coverAlt} fill priority sizes="100vw" className="object-cover" />
-          )}
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgb(22_20_15/0.82)_0%,rgb(22_20_15/0.35)_40%,rgb(22_20_15/0)_65%)]" />
-          <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-5 sm:p-10 lg:p-12">
-            <p className="font-mono text-[12px] leading-4 text-on-image-2">
-              <Link href="/work" className="pointer-events-auto hover:text-on-image">
-                Work
-              </Link>{" "}
-              / {p.kind}
-            </p>
-            <h1 className="text-balance mt-4 max-w-[48rem] display text-[clamp(44px,7vw,128px)] text-on-image">
-              {p.name}
-            </h1>
-            <p className="mt-3 text-[17px] text-on-image-2">{p.place}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Brief and facts */}
-      <section>
-        <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
-          <div>
-            <p className="text-[22px] leading-[34px] tracking-[-0.01em] text-fg sm:text-[26px] sm:leading-[38px]">{p.brief}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
+      {/* Title, then the live panorama (or the cover) */}
+      <section className="border-b border-line bg-deep">
+        <Container className="pt-12 pb-10 sm:pt-16">
+          <nav aria-label="Breadcrumb" className="text-[14px] text-muted">
+            <Link href="/" className="hover:text-fg">
+              Home
+            </Link>
+            <span aria-hidden="true" className="px-2">
+              /
+            </span>
+            <Link href="/work" className="hover:text-fg">
+              Work
+            </Link>
+            <span aria-hidden="true" className="px-2">
+              /
+            </span>
+            <span className="text-fg2">{p.name}</span>
+          </nav>
+          <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <Tag className="bg-card">{p.kind}</Tag>
+              <h1 className="mt-4 text-[clamp(36px,4.6vw,60px)] leading-[1.04] text-fg">{p.name}</h1>
+              <p className="mt-2 text-[17px] text-fg2">{p.place}</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
               {p.links.map((l, k) => (
                 <ButtonLink key={l.href} href={l.href} external variant={k === 0 ? "primary" : "secondary"}>
                   {l.label}
@@ -71,11 +67,28 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               ))}
             </div>
           </div>
+          <div className="relative mt-10 aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-ink sm:aspect-[16/8]">
+            {p.pano ? (
+              <CasePano pano={p.pano} yaw={p.panoYaw ?? 0.5} label={p.name} poster={p.cover} />
+            ) : (
+              <Image src={p.cover} alt={p.coverAlt} fill priority sizes="100vw" className="object-cover" />
+            )}
+          </div>
+        </Container>
+      </section>
+
+      {/* Brief and facts */}
+      <section>
+        <Container className="grid gap-10 py-16 sm:py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+          <div>
+            <h2 className="text-[26px] text-fg">The brief</h2>
+            <p className="mt-4 text-[19px] leading-[1.6] text-fg2">{p.brief}</p>
+          </div>
           <dl className="grid grid-cols-2 gap-px self-start overflow-hidden rounded-[16px] border border-line bg-line">
             {p.facts.map((f) => (
-              <div key={f.label} className="bg-page p-5 sm:p-6">
+              <div key={f.label} className="bg-card p-5 sm:p-6">
                 <dt className="text-[13px] leading-5 text-muted">{f.label}</dt>
-                <dd className="tabular mt-2 text-[28px] font-medium leading-8 tracking-[-0.02em] text-fg">{f.value}</dd>
+                <dd className="tabular mt-1.5 text-[28px] font-semibold leading-8 tracking-[-0.02em] text-fg">{f.value}</dd>
               </div>
             ))}
           </dl>
@@ -84,42 +97,43 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       {/* The live tour */}
       <section>
-        <Container className="pb-20 sm:pb-28">
+        <Container className="pb-16 sm:pb-20">
+          <h2 className="mb-6 text-[26px] text-fg">Walk through the tour</h2>
           <TourEmbed src={p.embed} poster={p.cover} title={p.name} />
         </Container>
       </section>
 
       {/* What we built */}
-      <section className="border-t border-line">
-        <Container className="py-20 sm:py-28">
-          <Eyebrow>What we built</Eyebrow>
-          <ul className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+      <section className="border-t border-line bg-deep">
+        <Container className="py-16 sm:py-20">
+          <h2 className="text-[clamp(28px,3vw,38px)] text-fg">What we built</h2>
+          <ul className="mt-8 grid gap-5 md:grid-cols-2">
             {p.built.map((b, k) => (
-              <Reveal as="li" key={b.title} index={k} className="border-t border-line pt-6">
-                <h2 className="text-balance display-tight text-[22px] leading-7 text-fg">{b.title}</h2>
-                <p className="mt-2 max-w-[32rem] text-[15px] leading-6 text-fg2">{b.body}</p>
+              <Reveal as="li" key={b.title} index={k} className="rounded-[16px] border border-line bg-card p-6">
+                <h3 className="text-[19px] text-fg">{b.title}</h3>
+                <p className="mt-2 text-[15px] leading-6 text-fg2">{b.body}</p>
               </Reveal>
             ))}
           </ul>
-          {p.credit ? <p className="mt-14 text-[14px] text-muted">{p.credit}</p> : null}
+          {p.credit ? <p className="mt-8 text-[14px] text-muted">{p.credit}</p> : null}
         </Container>
       </section>
 
       {/* Stills from the tour */}
       {p.gallery.length ? (
-        <section className="bg-deep">
-          <Container className="py-20 sm:py-28">
+        <section>
+          <Container className="py-16 sm:py-20">
             <div className="grid gap-4 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:grid-rows-2">
               {p.gallery.map((g, k) => (
                 <figure key={g.src} className={k === 0 ? "md:row-span-2" : ""}>
                   <div
-                    className={`relative overflow-hidden rounded-[16px] border border-line bg-card ${
-                      k === 0 ? "aspect-[4/3] md:aspect-auto md:h-full md:min-h-[520px]" : "aspect-[16/10]"
+                    className={`relative overflow-hidden rounded-[16px] bg-raised ${
+                      k === 0 ? "aspect-[4/3] md:aspect-auto md:h-full md:min-h-[480px]" : "aspect-[16/10]"
                     }`}
                   >
                     <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
                   </div>
-                  <figcaption className="mt-3 text-[13px] leading-5 text-muted">{g.caption}</figcaption>
+                  <figcaption className="mt-2.5 text-[13px] leading-5 text-muted">{g.caption}</figcaption>
                 </figure>
               ))}
             </div>
@@ -129,34 +143,28 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       {/* What this means here */}
       <section className="border-t border-line">
-        <Container className="grid gap-8 py-20 sm:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <Container className="grid gap-6 py-16 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
-            <Eyebrow>In Bengaluru</Eyebrow>
-            <h2 className="text-balance mt-4 display-tight text-[clamp(28px,4vw,52px)] text-fg">
-              {p.takeaway.sector}
-            </h2>
+            <p className="text-[14px] font-semibold text-accent-ink">For a place like yours in Bengaluru</p>
+            <h2 className="mt-3 text-[clamp(26px,3vw,36px)] text-fg">{p.takeaway.sector}</h2>
           </div>
-          <p className="max-w-[38rem] self-end text-[18px] leading-[30px] text-fg2">{p.takeaway.body}</p>
+          <p className="max-w-[38rem] self-end text-[18px] leading-[1.65] text-fg2">{p.takeaway.body}</p>
         </Container>
       </section>
 
       {/* Next project */}
-      <section className="border-t border-line">
-        <Container className="py-16">
+      <section className="border-t border-line bg-deep">
+        <Container className="py-10">
           <Link href={`/work/${next.slug}`} className="group flex items-center justify-between gap-6">
             <span>
-              <span className="block font-mono text-[12px] text-muted">Next project</span>
-              <span className="mt-2 block text-[28px] font-medium tracking-[-0.02em] text-fg transition-colors duration-150 ease-calm group-hover:text-accent-ink sm:text-[40px]">
-                {next.name}
-              </span>
+              <span className="block text-[14px] text-muted">Next project</span>
+              <span className="mt-1 block text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[32px]">{next.name}</span>
             </span>
             <span
               aria-hidden="true"
-              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line-strong text-fg transition-[background-color,border-color,color] duration-500 ease-calm group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent transition-transform duration-200 group-hover:translate-x-1"
             >
-              <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
-                <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" strokeWidth="1.4" />
-              </svg>
+              <ArrowRight size={20} strokeWidth={2} />
             </span>
           </Link>
         </Container>

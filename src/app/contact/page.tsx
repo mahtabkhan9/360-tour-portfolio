@@ -1,71 +1,46 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact/ContactForm";
-import { Container, Eyebrow } from "@/components/ui/primitives";
-import { CONTACT, SITE, whatsappLink } from "@/content/site";
+import { Clock3, Globe2, Wallet } from "lucide-react";
+import { QuoteDesk } from "@/components/contact/QuoteDesk";
+import { Container } from "@/components/ui/primitives";
+import { FAQ } from "@/content/offer";
 
 export const metadata: Metadata = {
-  title: "Start a project",
+  title: "Get a quote",
   description: "Tell us about your place in Bengaluru and what you need. We reply with the questions that decide the quote.",
 };
 
-const NEXT = [
-  "We reply with a few questions about the spaces and who the tour is for",
-  "We agree a time for the site walk and count the places together",
-  "You get a written quote that lists every place",
+/** Three questions people ask before they write, answered from the FAQ. */
+const BEFORE = [
+  { icon: Wallet, q: FAQ[1].q, a: FAQ[1].a },
+  { icon: Clock3, q: FAQ[2].q, a: FAQ[2].a },
+  { icon: Globe2, q: FAQ[7].q, a: FAQ[7].a },
 ];
 
 export default function ContactPage() {
-  const wa = whatsappLink("Hello, I'd like a 360° tour for my place.");
   return (
-    <section>
-      <Container className="grid gap-14 pt-36 pb-24 sm:pt-44 sm:pb-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div>
-          <Eyebrow>Start a project</Eyebrow>
-          <h1 className="text-balance mt-5 display text-[clamp(44px,5.4vw,84px)] text-fg">
-            Tell us about your place
-          </h1>
-          <p className="mt-6 max-w-[30rem] text-[17px] leading-7 text-fg2">
-            A few lines are enough. There is no commitment until you accept a quote.
-          </p>
+    <>
+      <section aria-labelledby="contact-title" className="bg-deep pt-6 pb-16 sm:pt-10 sm:pb-24">
+        <QuoteDesk as="h1" title="Tell us about your place" breadcrumb />
+      </section>
 
-          <ol className="mt-12 space-y-5 border-t border-line pt-8">
-            {NEXT.map((n, i) => (
-              <li key={n} className="grid grid-cols-[28px_1fr] gap-3 text-[15px] leading-6 text-fg2">
-                <span className="tabular font-mono text-[12px] leading-6 text-muted">{i + 1}</span>
-                {n}
+      <section aria-labelledby="before-title" className="border-t border-line">
+        <Container className="py-16 sm:py-24">
+          <h2 id="before-title" className="text-[clamp(26px,2.6vw,34px)] text-fg">
+            Before you write
+          </h2>
+          <ul className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
+            {BEFORE.map(({ icon: Icon, q, a }) => (
+              <li key={q}>
+                <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-accent-soft text-accent-ink">
+                  <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-[18px] leading-6 text-fg">{q}</h3>
+                <p className="mt-2 text-[15px] leading-6 text-fg2">{a}</p>
               </li>
             ))}
-          </ol>
-
-          <dl className="mt-12 space-y-6 border-t border-line pt-8">
-            <div>
-              <dt className="text-[13px] text-muted">Email</dt>
-              <dd className="mt-1">
-                <a href={`mailto:${CONTACT.email}`} className="text-[17px] text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent">
-                  {CONTACT.email}
-                </a>
-              </dd>
-            </div>
-            {CONTACT.phoneDisplay && wa ? (
-              <div>
-                <dt className="text-[13px] text-muted">Phone and WhatsApp</dt>
-                <dd className="mt-1">
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="text-[17px] text-fg hover:text-accent-ink">
-                    {CONTACT.phoneDisplay}
-                  </a>
-                </dd>
-              </div>
-            ) : null}
-            <div>
-              <dt className="text-[13px] text-muted">Based in</dt>
-              <dd className="mt-1 text-[17px] text-fg">
-                {SITE.city}, {SITE.country}
-              </dd>
-            </div>
-          </dl>
-        </div>
-        <ContactForm />
-      </Container>
-    </section>
+          </ul>
+        </Container>
+      </section>
+    </>
   );
 }

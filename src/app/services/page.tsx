@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { ReactNode } from "react";
+import { Check, FolderDown, Layers, Link2, Smartphone } from "lucide-react";
 import { SERVICES } from "@/content/offer";
+import { PROJECTS } from "@/content/projects";
 import { ClosingCta, PageIntro } from "@/components/sections/shared";
 import { DayEvening } from "@/components/pano/DayEvening";
-import { Container, Eyebrow } from "@/components/ui/primitives";
+import { ExplorerVisual, LanguagesVisual, TourVisual, WebVisual } from "@/components/services/ServiceVisuals";
+import { Container, TextLink } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -11,6 +14,21 @@ export const metadata: Metadata = {
   description:
     "360° virtual tours, day and evening tours, 3D property explorers, lead capture on your own domain, and tours in your visitors' languages. Bengaluru.",
 };
+
+const VISUAL: Record<string, ReactNode> = {
+  tour: <TourVisual />,
+  "day-evening": <DayEvening />,
+  explorer: <ExplorerVisual />,
+  web: <WebVisual />,
+  languages: <LanguagesVisual />,
+};
+
+const INCLUDED = [
+  { icon: Smartphone, title: "Works on phones first", body: "Touch drag, pinch to zoom and the back gesture all behave as visitors expect." },
+  { icon: Link2, title: "A link for each place", body: "Send a buyer straight to the balcony, or a planner straight to the hall." },
+  { icon: Layers, title: "Loads in pieces", body: "Panoramas are cut into tiles, so a phone downloads only the part on screen." },
+  { icon: FolderDown, title: "The files are yours", body: "Images and code, handed over. Host them anywhere, keep them forever." },
+];
 
 export default function ServicesPage() {
   return (
@@ -21,64 +39,75 @@ export default function ServicesPage() {
         intro="Most projects combine two or three of these. A resort might need a tour with an evening set; a tower under construction needs an explorer now and a sample flat tour later."
       />
 
-      <section>
-        <Container className="py-12 sm:py-16">
-          <ol className="divide-y divide-line">
-            {SERVICES.map((s) => (
-              <li key={s.id} id={s.id} className="scroll-mt-24 py-14 sm:py-20">
-                <Reveal className="grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-12">
-                  <div>
-                    <h2 className="text-balance display-tight text-[clamp(30px,4vw,52px)] text-fg">{s.name}</h2>
-                    <p className="mt-4 text-[17px] leading-7 text-fg2">{s.line}</p>
-                    {s.proof ? (
-                      <Link
-                        href={`/work/${s.proof.slug}`}
-                        className="mt-6 inline-flex items-center gap-2 font-mono text-[12px] text-muted transition-colors duration-150 ease-calm hover:text-fg"
-                      >
-                        Proof: {s.proof.label}
-                      </Link>
-                    ) : null}
-                  </div>
-                  <div>
-                    <p className="text-[16px] leading-[26px] text-fg2">{s.body}</p>
-                    <ul className="mt-8 grid gap-px overflow-hidden rounded-[12px] border border-line bg-line sm:grid-cols-2">
-                      {s.points.map((pt) => (
-                        <li key={pt} className="bg-page px-4 py-3.5 text-[14px] leading-5 text-fg sm:odd:last:col-span-2">
-                          {pt}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
-                {s.id === "day-evening" ? (
-                  <div className="mt-12">
-                    <DayEvening />
-                  </div>
-                ) : null}
-              </li>
-            ))}
-          </ol>
+      <nav aria-label="Services on this page" className="border-b border-line bg-page">
+        <Container className="flex gap-2 overflow-x-auto py-4">
+          {SERVICES.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className="shrink-0 rounded-full border border-line-strong bg-card px-4 py-2 text-[14px] font-medium text-fg2 transition-colors duration-150 hover:border-fg hover:text-fg"
+            >
+              {s.name}
+            </a>
+          ))}
         </Container>
-      </section>
+      </nav>
 
-      <section className="border-t border-line bg-deep">
-        <Container className="grid gap-10 py-20 sm:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          <div>
-            <Eyebrow>Included in every tour</Eyebrow>
-            <h2 className="text-balance mt-4 display-tight text-[clamp(30px,4vw,58px)] text-fg">
-              The parts nobody lists, until they are missing
-            </h2>
-          </div>
-          <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-            {[
-              ["Works on phones first", "Touch drag, pinch to zoom and the back gesture all behave as visitors expect."],
-              ["A link for each place", "Send a buyer straight to the balcony, or a planner straight to the hall."],
-              ["Loads in pieces", "Panoramas are cut into tiles, so a phone downloads only the part on screen."],
-              ["The files are yours", "Images and code, handed over. Host them anywhere, keep them forever."],
-            ].map(([t, b], k) => (
-              <Reveal as="li" key={t} index={k} className="border-t border-line pt-5">
-                <h3 className="display-tight text-[19px] leading-6 text-fg">{t}</h3>
-                <p className="mt-2 text-[15px] leading-6 text-fg2">{b}</p>
+      {SERVICES.map((s, i) => {
+        const project = s.proof ? PROJECTS.find((p) => p.slug === s.proof!.slug) : undefined;
+        const flip = i % 2 === 1;
+        return (
+          <section
+            key={s.id}
+            id={s.id}
+            aria-labelledby={`${s.id}-title`}
+            className={`scroll-mt-20 border-b border-line ${flip ? "bg-deep" : ""}`}
+          >
+            <Container className="grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-14">
+              <Reveal className={`lg:col-span-5 ${flip ? "lg:order-2" : ""}`}>
+                <h2 id={`${s.id}-title`} className="text-[clamp(30px,3.2vw,42px)] text-fg">
+                  {s.name}
+                </h2>
+                <p className="mt-3 text-[18px] leading-7 font-medium text-fg">{s.line}</p>
+                <p className="mt-4 text-[16px] leading-[26px] text-fg2">{s.body}</p>
+                <ul className="mt-7 space-y-3">
+                  {s.points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3 text-[15px] leading-6 text-fg">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
+                        <Check size={12} strokeWidth={3} aria-hidden="true" />
+                      </span>
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+                {s.proof && project ? (
+                  <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] text-fg2">
+                    <span>In our work: {s.proof.label}</span>
+                    <TextLink href={`/work/${project.slug}`} className="text-[14px]">
+                      {project.name}
+                    </TextLink>
+                  </p>
+                ) : null}
+              </Reveal>
+              <div className={`lg:col-span-7 ${flip ? "lg:order-1" : ""}`}>{VISUAL[s.id]}</div>
+            </Container>
+          </section>
+        );
+      })}
+
+      <section aria-labelledby="included-title">
+        <Container className="py-20 sm:py-28">
+          <h2 id="included-title" className="max-w-[34rem] text-[clamp(28px,3.2vw,40px)] text-fg">
+            In every tour, whichever you choose
+          </h2>
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-[18px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {INCLUDED.map(({ icon: Icon, title, body }, k) => (
+              <Reveal as="li" key={title} index={k} className="bg-card p-6 sm:p-7">
+                <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-accent-soft text-accent-ink">
+                  <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-[18px] leading-6 text-fg">{title}</h3>
+                <p className="mt-2 text-[15px] leading-6 text-fg2">{body}</p>
               </Reveal>
             ))}
           </ul>

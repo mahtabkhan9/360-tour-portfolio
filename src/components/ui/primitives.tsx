@@ -3,44 +3,23 @@ import type { ComponentProps, ReactNode } from "react";
 
 /** Page width and side padding shared by every section. */
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>;
 }
 
-type Variant = "primary" | "secondary" | "quiet" | "accent" | "onImage" | "onImageGhost";
+type Variant = "primary" | "secondary" | "dark" | "quiet" | "onImage";
 
 const base =
-  "group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full text-[15px] font-medium leading-5 transition-[background-color,color,border-color] duration-300 ease-calm whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-[10px] text-[15px] font-semibold leading-5 transition-[background-color,color,border-color,box-shadow] duration-200 ease-calm whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary: "h-12 px-6 bg-fg text-page hover:bg-accent hover:text-on-accent",
-  accent: "h-12 px-6 bg-accent text-on-accent hover:bg-fg hover:text-page",
-  secondary: "h-12 px-6 border border-line-strong text-fg hover:border-fg",
+  /** Marigold: the one call to action on a screen. */
+  primary: "h-12 px-5 bg-accent text-on-accent hover:bg-accent-hover shadow-[inset_0_-2px_0_rgb(0_0_0/0.08)]",
+  secondary: "h-12 px-5 border border-line-strong bg-card text-fg hover:border-fg",
+  dark: "h-12 px-5 bg-fg text-page hover:bg-black",
   quiet: "h-10 px-1 text-fg2 hover:text-fg",
-  /** For buttons that sit on a photo, a panorama or a cobalt section. */
-  onImage: "h-12 px-6 bg-on-image text-ink hover:bg-white",
-  onImageGhost: "h-12 px-6 border border-white/40 text-on-image backdrop-blur-md hover:border-white",
+  /** For buttons over a photo or a panorama. */
+  onImage: "h-12 px-5 bg-white text-ink hover:bg-white/90",
 };
-
-/**
- * The label rolls up on hover: a copy waits below and slides into place.
- * Only for plain-text labels; screen readers read the label once.
- */
-export function Roll({ children }: { children: ReactNode }) {
-  if (typeof children !== "string") return <>{children}</>;
-  return (
-    <span className="relative block overflow-hidden">
-      <span className="block transition-transform duration-500 ease-calm group-hover/btn:-translate-y-full group-hover/roll:-translate-y-full">
-        {children}
-      </span>
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 block translate-y-full transition-transform duration-500 ease-calm group-hover/btn:translate-y-0 group-hover/roll:translate-y-0"
-      >
-        {children}
-      </span>
-    </span>
-  );
-}
 
 export function ButtonLink({
   href,
@@ -57,14 +36,14 @@ export function ButtonLink({
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls} {...rest}>
-        <Roll>{children}</Roll>
+        {children}
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );
   }
   return (
     <Link href={href} className={cls} {...rest}>
-      <Roll>{children}</Roll>
+      {children}
     </Link>
   );
 }
@@ -73,49 +52,62 @@ export function buttonClass(variant: Variant = "primary", className = "") {
   return `${base} ${variants[variant]} ${className}`;
 }
 
-/** A small location label above a page title. Used sparingly, never above every heading. */
-export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`text-[14px] leading-5 text-fg2 ${className}`}>{children}</p>;
-}
-
+/** Section heading: a plain title and, if needed, one short paragraph under it. */
 export function SectionHead({
-  eyebrow,
   title,
   intro,
   className = "",
-  tone = "dark",
+  action,
+  id,
 }: {
-  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   className?: string;
-  tone?: "dark" | "paper";
+  /** A link shown at the right on wide screens, e.g. "All work". */
+  action?: ReactNode;
+  id?: string;
 }) {
   return (
-    <div className={`max-w-[56rem] ${className}`}>
-      {eyebrow ? <Eyebrow className="mb-5">{eyebrow}</Eyebrow> : null}
-      <h2 className={`display-tight text-balance text-[clamp(34px,4.6vw,68px)] ${tone === "paper" ? "text-paper-fg" : "text-fg"}`}>
-        {title}
-      </h2>
-      {intro ? (
-        <p className={`mt-6 max-w-[36rem] text-[17px] leading-7 ${tone === "paper" ? "text-paper-fg2" : "text-fg2"}`}>
-          {intro}
-        </p>
-      ) : null}
+    <div className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${className}`}>
+      <div className="max-w-[42rem]">
+        <h2 id={id} className="text-[clamp(30px,3.4vw,44px)] text-fg">
+          {title}
+        </h2>
+        {intro ? <p className="mt-4 max-w-[36rem] text-[17px] leading-7 text-fg2">{intro}</p> : null}
+      </div>
+      {action ? <div className="shrink-0">{action}</div> : null}
     </div>
   );
 }
 
-/** An underlined link whose cobalt line draws across on hover. */
-export function TextLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
+/** An underlined text link. The underline turns marigold on hover. */
+export function TextLink({ href, children, className = "", external = false }: { href: string; children: ReactNode; className?: string; external?: boolean }) {
+  const cls = `inline-flex items-center gap-1.5 text-[15px] font-semibold text-fg underline decoration-line-strong decoration-2 underline-offset-[6px] transition-[text-decoration-color] duration-200 hover:decoration-accent ${className}`;
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+        {children}
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
   return (
-    <Link href={href} className={`group/link relative inline-flex items-center pb-1 text-[15px] text-fg ${className}`}>
+    <Link href={href} className={cls}>
       {children}
-      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-line-strong" />
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 ease-calm group-hover/link:scale-x-100"
-      />
     </Link>
   );
+}
+
+/** A small rounded label, e.g. "Evening" over a photo or the kind of project on a card. */
+export function Tag({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full bg-deep px-2.5 py-1 text-[13px] font-medium leading-4 text-fg2 ${className}`}>
+      {children}
+    </span>
+  );
+}
+
+/** A short kicker above a section title on inner pages. Used sparingly. */
+export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <p className={`text-[14px] font-semibold leading-5 text-accent-ink ${className}`}>{children}</p>;
 }

@@ -124,10 +124,10 @@ export function Select({
         aria-labelledby={`${id}-label ${id}-value`}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onButtonKey}
-        className={`flex w-full items-center gap-3 rounded-[12px] border bg-white text-left ${
+        className={`flex w-full items-center gap-3 rounded-[10px] border bg-white text-left ${
           compact ? "h-13 pr-3 pl-4" : "h-14 pr-4 pl-2"
         } ${hideLabel ? "" : "mt-2"} transition-[border-color,box-shadow] duration-200 ease-calm ${
-          open ? "border-accent shadow-[0_0_0_4px_rgb(91_34_69/0.18)]" : "border-line-strong hover:border-fg/40"
+          open ? "border-fg shadow-[0_0_0_4px_rgb(242_179_27/0.35)]" : "border-line-strong hover:border-fg/40"
         }`}
       >
         {compact ? null : <Thumb image={selected?.image} />}
@@ -180,7 +180,7 @@ export function Select({
                 >
                   {compact ? null : <Thumb image={o.image} size="lg" />}
                   <span className={`min-w-0 flex-1 ${compact ? "flex items-baseline justify-between gap-3" : ""}`}>
-                    <span className={`block text-[15px] leading-5 ${isSelected ? "text-accent-ink" : "text-fg"}`}>{o.label}</span>
+                    <span className={`block text-[15px] leading-5 ${isSelected ? "font-semibold text-fg" : "text-fg"}`}>{o.label}</span>
                     {o.hint ? (
                       <span className={`block truncate text-[13px] leading-5 text-fg2 ${compact ? "tabular" : "mt-0.5"}`}>{o.hint}</span>
                     ) : null}
