@@ -3,60 +3,49 @@ import { Suspense } from "react";
 import { Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { CONTACT, SITE } from "@/content/site";
+import { SITE, SOCIAL } from "@/content/site";
+import { BRAND, KEYWORDS, organizationGraph, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
 
 /** One family for everything: Instrument Sans, a sober grotesque with a little character. */
 const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], display: "swap" });
 
 const description =
-  "360° virtual tours and 3D property explorers in Bengaluru for sample flats, hotels and resorts, wedding venues, offices, campuses and heritage sites. Built by software engineers, owned by you.";
+  "360° virtual tours and 3D property walkthroughs for sample flats, hotels, wedding venues and campuses, anywhere in the world. Built in Bengaluru, India.";
+
+const home = pageMeta({
+  title: "360° virtual tours worldwide · InnoAI Labs 360°, Bengaluru, India",
+  absoluteTitle: true,
+  description,
+  path: "/",
+  image: "/og/home.jpg",
+  imageAlt: "InnoAI Labs 360°: virtual tours for places anywhere in the world",
+});
 
 export const metadata: Metadata = {
+  ...home,
+  alternates: undefined,
   metadataBase: new URL(SITE.url),
-  title: {
-    default: "InnoAI Labs 360° · Virtual tours in Bengaluru, India",
-    template: "%s · InnoAI Labs 360°",
+  title: { default: "360° virtual tours worldwide · InnoAI Labs 360°, Bengaluru, India", template: `%s · ${BRAND}` },
+  applicationName: BRAND,
+  authors: [{ name: "Avinash Kumar", url: SOCIAL.linkedin }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: "Virtual tours",
+  keywords: [...KEYWORDS.core, ...KEYWORDS.realEstate.slice(0, 2), "hotel virtual tour", "wedding venue virtual tour"],
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  description,
-  keywords: [
-    "360 virtual tour Bangalore",
-    "virtual tour Bengaluru",
-    "sample flat virtual tour",
-    "real estate 360 tour",
-    "hotel virtual tour",
-    "wedding venue virtual tour",
-    "3D property explorer",
-  ],
-  openGraph: {
-    title: "InnoAI Labs 360° · Virtual tours in Bengaluru, India",
-    description,
-    images: [{ url: "/images/hero-4-coast-day.webp", width: 2400, height: 1350 }],
-    type: "website",
-    locale: "en_IN",
-    siteName: "InnoAI Labs 360°",
-  },
-  twitter: { card: "summary_large_image" },
+  other: { "geo.region": "IN-KA", "geo.placename": "Bengaluru", "geo.position": "12.97;77.59", ICBM: "12.97, 77.59" },
 };
 
 export const viewport: Viewport = {
   themeColor: "#fafaf7",
   colorScheme: "light",
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "InnoAI Labs",
-  description,
-  url: SITE.url,
-  email: CONTACT.email,
-  areaServed: [
-    { "@type": "City", name: "Bengaluru" },
-    { "@type": "State", name: "Karnataka" },
-  ],
-  address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressRegion: "Karnataka", addressCountry: "IN" },
-  knowsAbout: ["360° virtual tours", "3D property explorers", "Real estate marketing", "Web development"],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -74,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <main id="main">{children}</main>
         <Footer />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd data={organizationGraph()} />
       </body>
     </html>
   );

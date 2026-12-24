@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Code2, Globe2, Languages, MoonStar, Rotate3d, Building2 } from "lucide-react";
@@ -10,6 +11,17 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PROJECTS } from "@/content/projects";
 import { SECTORS, SERVICES } from "@/content/offer";
 import { TEAM } from "@/content/team";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({
+  title: "360° virtual tours worldwide · InnoAI Labs 360°, Bengaluru, India",
+  absoluteTitle: true,
+  description:
+    "360° virtual tours and 3D property walkthroughs for sample flats, hotels, wedding venues and campuses, anywhere in the world. Built in Bengaluru, India.",
+  path: "/",
+  image: "/og/home.jpg",
+  imageAlt: "InnoAI Labs 360°: virtual tours for places anywhere in the world",
+});
 
 const SERVICE_ICONS: Record<string, typeof Rotate3d> = {
   tour: Rotate3d,

@@ -22,19 +22,25 @@ export function Hero() {
   const [ready, setReady] = useState(false);
   const reduce = useReducedMotion();
   const place = HERO_PLACES[index];
-  const enter = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const } };
+  // Always animate to the visible state: the server renders the hidden start, so
+  // skipping the animation for reduced motion would leave the hero invisible.
+  const enter = (delay: number) => ({
+    initial: { opacity: 0, y: reduce ? 0 : 14 },
+    animate: { opacity: 1, y: 0 },
+    transition: reduce ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const },
+  });
 
   return (
     <section aria-labelledby="hero-title" className="relative">
       <Container className="grid gap-10 pt-10 pb-16 sm:pt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14 lg:pt-16 lg:pb-24">
         <div>
           <motion.h1 id="hero-title" {...enter(0)} className="text-[clamp(38px,4.6vw,60px)] leading-[1.04] text-fg">
-            360° virtual tours for properties, hotels and venues in Bengaluru
+            360° virtual tours for properties, hotels and venues worldwide
           </motion.h1>
           <motion.p {...enter(0.08)} className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-fg2">
             We photograph your place from every spot a visitor would stop and join it into a tour that opens on any
-            phone. Buyers, guests and families walk through before they visit.
+            phone. Buyers, guests and families walk through before they visit. Our team is in Bengaluru; your place can be
+            anywhere in the world.
           </motion.p>
           <motion.div {...enter(0.16)} className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/contact">Get a quote</ButtonLink>

@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 import { Bearing } from "@/components/ui/Bearing";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

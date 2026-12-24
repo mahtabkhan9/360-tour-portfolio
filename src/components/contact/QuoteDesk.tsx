@@ -78,10 +78,11 @@ export function QuoteDesk({
           <div className="mt-10 space-y-2.5 border-t border-white/15 pt-6 lg:mt-auto">
             <a
               href={`mailto:${CONTACT.email}`}
+              title={CONTACT.email}
               className="flex items-center gap-3 rounded-[12px] bg-white/10 px-4 py-3 text-[15px] font-medium text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white/18"
             >
               <Mail size={18} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-accent" />
-              <span className="min-w-0 truncate">{CONTACT.email}</span>
+              <span className="min-w-0 truncate">Email us</span>
             </a>
             {wa ? (
               <a
@@ -96,7 +97,7 @@ export function QuoteDesk({
             ) : null}
             <p className="flex items-center gap-3 px-4 py-1 text-[15px] text-white/85">
               <MapPin size={18} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-accent" />
-              {SITE.city}, {SITE.country}
+              Based in {SITE.city}, {SITE.country}. Projects anywhere.
             </p>
           </div>
           <p className="mt-5 text-[12px] leading-4 text-white/50">Pictured: the terrace at Cala dei Balcani, from our evening tour</p>

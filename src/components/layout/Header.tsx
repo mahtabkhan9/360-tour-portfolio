@@ -77,10 +77,11 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href={`mailto:${CONTACT.email}`}
-            className="hidden items-center gap-2 rounded-[8px] px-3 py-2 text-[14px] font-medium text-fg2 transition-colors hover:bg-deep hover:text-fg xl:inline-flex"
+            title={CONTACT.email}
+            className={buttonClass("secondary", "!h-10 gap-2 !px-4 text-[14px] max-lg:hidden")}
           >
             <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
-            {CONTACT.email}
+            Email us
           </a>
           <Link href="/contact" className={buttonClass("primary", "!h-10 !px-4 text-[14px] max-sm:hidden")}>
             Get a quote
@@ -159,8 +160,9 @@ export function Header() {
                 <Link href="/contact" onClick={() => setOpen(false)} className={buttonClass("primary", "w-full")}>
                   Get a quote
                 </Link>
-                <a href={`mailto:${CONTACT.email}`} className="text-center text-[14px] text-fg2 hover:text-fg">
-                  {CONTACT.email}
+                <a href={`mailto:${CONTACT.email}`} className={buttonClass("secondary", "w-full gap-2")}>
+                  <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
+                  Email us
                 </a>
               </div>
             </motion.div>

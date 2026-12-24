@@ -6,19 +6,25 @@ import { PROJECTS } from "@/content/projects";
 import { ClosingCta, PageIntro } from "@/components/sections/shared";
 import { Container, Tag } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMeta, breadcrumbs } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata: Metadata = pageMeta({
+  title: "360° virtual tour examples and 3D explorers",
   description:
-    "A selection of live 360° tours and 3D property explorers by InnoAI Labs: wedding venues, historic buildings and residential estates.",
-};
+    "Live 360° virtual tours and 3D property explorers by InnoAI Labs: a clifftop wedding venue and a baroque church in Italy, luxury residences in Miami.",
+  path: "/work",
+  image: "/og/work.jpg",
+  imageAlt: "Examples of 360° virtual tours by InnoAI Labs",
+});
 
 export default function WorkPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Work", path: "/work" }])} />
       <PageIntro
         eyebrow="Work"
-        title="Tours and explorers we have built"
+        title="360° tours and 3D explorers we have built"
         intro="A selection of our live work. Open any project and walk around: these are the real tours, not recordings. Ask us for more examples close to your kind of place."
       />
       <section>

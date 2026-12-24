@@ -9,7 +9,7 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` to the real domain before deploying (used for metadata, sitemap and robots).
+The site address defaults to `https://360.aiinno.in` (metadata, canonical links, sitemap, robots, share images). Set `NEXT_PUBLIC_SITE_URL` only to override it for a preview deploy. Share images live in `public/og/`.
 
 ## Pages
 

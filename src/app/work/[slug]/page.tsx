@@ -9,20 +9,32 @@ import { ButtonLink, Container, Tag } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { TourEmbed } from "@/components/work/TourEmbed";
 import { CasePano } from "@/components/work/CasePano";
+import { breadcrumbs, ORG_ID, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE } from "@/content/site";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
 }
 
+/** Search titles per project: what the thing is, in the words people search with. */
+const SEO_TITLE: Record<string, string> = {
+  "cala-dei-balcani": "Cala dei Balcani wedding venue 360° virtual tour",
+  "chiesa-spirito-santo": "Chiesa dello Spirito Santo 360° church tour",
+  "fisher-island": "Fisher Island mansions 3D property explorer",
+};
+
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return {
-    title: `${p.name}, ${p.kind.toLowerCase()}`,
-    description: `${p.summary}. ${p.brief}`,
-    openGraph: { images: [p.cover] },
-  };
+  return pageMeta({
+    title: SEO_TITLE[p.slug] ?? `${p.name}, ${p.kind.toLowerCase()}`,
+    description: `${p.summary}, in ${p.place}. A live tour by InnoAI Labs 360°.`,
+    path: `/work/${p.slug}`,
+    image: `/og/work-${p.slug}.jpg`,
+    imageAlt: `${p.name}, ${p.place}: ${p.kind.toLowerCase()} by InnoAI Labs`,
+  });
 }
 
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
@@ -35,6 +47,21 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Work", path: "/work" }, { name: p.name, path: `/work/${p.slug}` }])} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: p.name,
+          headline: SEO_TITLE[p.slug] ?? p.name,
+          description: p.brief,
+          genre: p.kind,
+          image: `${SITE.url}${p.cover}`,
+          url: `${SITE.url}/work/${p.slug}`,
+          contentLocation: { "@type": "Place", name: p.place },
+          creator: { "@id": ORG_ID },
+        }}
+      />
       {/* Title, then the live panorama (or the cover) */}
       <section className="border-b border-line bg-deep">
         <Container className="pt-12 pb-10 sm:pt-16">
@@ -145,7 +172,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       <section className="border-t border-line">
         <Container className="grid gap-6 py-16 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
-            <p className="text-[14px] font-semibold text-accent-ink">For a place like yours in Bengaluru</p>
+            <p className="text-[14px] font-semibold text-accent-ink">For a place like yours</p>
             <h2 className="mt-3 text-[clamp(26px,3vw,36px)] text-fg">{p.takeaway.sector}</h2>
           </div>
           <p className="max-w-[38rem] self-end text-[18px] leading-[1.65] text-fg2">{p.takeaway.body}</p>

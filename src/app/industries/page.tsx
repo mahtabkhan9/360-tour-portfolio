@@ -6,19 +6,25 @@ import { ClosingCta, PageIntro } from "@/components/sections/shared";
 import { IndustryNav } from "@/components/industries/IndustryNav";
 import { Container, TextLink } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMeta, breadcrumbs } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Industries",
+export const metadata: Metadata = pageMeta({
+  title: "Virtual tours for real estate, hotels and venues",
   description:
-    "360° tours in Bengaluru for developers and sample flats, hotels and resorts, wedding venues, offices and coworking, schools and colleges, and heritage sites.",
-};
+    "360° virtual tours for real estate developers and sample flats, hotels and resorts, wedding venues, offices, colleges and heritage sites, anywhere in the world.",
+  path: "/industries",
+  image: "/og/industries.jpg",
+  imageAlt: "360° virtual tours for property, hotels, venues and campuses",
+});
 
 export default function IndustriesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Industries", path: "/industries" }])} />
       <PageIntro
         eyebrow="Industries"
-        title="Who a tour helps, and what goes in it"
+        title="Who a 360° tour helps, and what goes in it"
         intro="The camera work is the same everywhere. What changes is which spaces matter, who is looking and what you want them to do next."
       />
 

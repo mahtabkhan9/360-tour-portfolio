@@ -20,9 +20,13 @@ export function Footer() {
             </p>
             <ul className="mt-6 space-y-3 text-[15px]">
               <li>
-                <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2.5 text-fg hover:underline">
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  title={CONTACT.email}
+                  className="inline-flex h-10 items-center gap-2.5 rounded-[10px] border border-line-strong bg-card px-4 font-medium text-fg transition-colors duration-200 hover:border-fg/40"
+                >
                   <Mail size={16} strokeWidth={1.8} className="text-fg2" aria-hidden="true" />
-                  {CONTACT.email}
+                  Email us
                 </a>
               </li>
               <li className="inline-flex items-center gap-2.5 text-fg">

@@ -31,9 +31,9 @@ const field =
   "mt-2 block w-full rounded-[10px] border border-line-strong bg-white px-4 text-[15px] text-fg placeholder:text-muted transition-[border-color,box-shadow] duration-200 ease-calm hover:border-fg/40 focus:border-fg focus:shadow-[0_0_0_4px_rgb(242_179_27/0.35)] focus:outline-none";
 
 /**
- * Country codes for the phone field. India is preselected because most
- * clients are in Bengaluru; buyers and guests abroad pick theirs, or type
- * a number that starts with its own + code.
+ * Country codes for the phone field. India is preselected because the team
+ * is in Bengaluru; clients anywhere else pick theirs, or type a number that
+ * starts with its own + code.
  */
 const COUNTRIES: [iso: string, name: string, dial: string][] = [
   ["IN", "India", "+91"],

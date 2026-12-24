@@ -24,10 +24,10 @@ export function Reveal({
   return (
     <Tag
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: reduce ? 0 : 10 }}
+      {...(reduce ? { animate: { opacity: 1, y: 0 } } : { whileInView: { opacity: 1, y: 0 } })}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: Math.min(index, 5) * 0.05 }}
+      transition={reduce ? { duration: 0 } : { duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: Math.min(index, 5) * 0.05 }}
     >
       {children}
     </Tag>

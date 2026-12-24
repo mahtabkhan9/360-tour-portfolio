@@ -26,7 +26,7 @@ export interface Project {
   /** The live experience shown in the in-page player. */
   embed: string;
   credit?: string;
-  /** What a Bengaluru client of the same kind would take from this project. */
+  /** What a client of the same kind would take from this project. */
   takeaway: { sector: string; body: string };
 }
 
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
     credit: "Photography by Antonio Cantoro",
     takeaway: {
       sector: "For wedding venues, resorts and banquet halls",
-      body: "Families planning a Bengaluru wedding often choose the venue from another city. A day and evening tour answers the two questions they ask first: how big is it, and what does it look like at night.",
+      body: "Families planning a wedding often choose the venue from another city or another country. A day and evening tour answers the two questions they ask first: how big is it, and what does it look like at night.",
     },
   },
   {
@@ -154,7 +154,7 @@ export const PROJECTS: Project[] = [
     credit: "Photography by Antonio Cantoro",
     takeaway: {
       sector: "For temples, churches, museums and heritage buildings",
-      body: "Bengaluru's heritage sites draw visitors who arrive knowing nothing about them. A tour with close-ups and history in their own language does the explaining before and after the visit.",
+      body: "Heritage sites draw visitors who arrive knowing nothing about them. A tour with close-ups and history in their own language does the explaining before and after the visit.",
     },
   },
   {
@@ -202,7 +202,7 @@ export const PROJECTS: Project[] = [
     embed: "https://mansions.vexos.app/en/3d/",
     takeaway: {
       sector: "For developers and channel partners",
-      body: "A Bengaluru tower sold to NRI buyers has the same problem: the buyer is in another time zone and the flat may not exist yet. An explorer built from your renders and plans lets them choose the unit before the site visit.",
+      body: "A tower sold to buyers abroad has the same problem: the buyer is in another time zone and the flat may not exist yet. An explorer built from your renders and plans lets them choose the unit before the site visit.",
     },
   },
 ];

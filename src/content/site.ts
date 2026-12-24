@@ -7,7 +7,8 @@
 export const SITE = {
   name: "InnoAI Labs",
   product: "360° tours",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Production address. Override with NEXT_PUBLIC_SITE_URL (no trailing slash) for previews. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://360.aiinno.in").replace(/\/$/, ""),
   city: "Bengaluru",
   region: "Karnataka",
   country: "India",

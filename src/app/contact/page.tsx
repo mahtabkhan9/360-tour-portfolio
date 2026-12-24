@@ -3,11 +3,17 @@ import { Clock3, Globe2, Wallet } from "lucide-react";
 import { QuoteDesk } from "@/components/contact/QuoteDesk";
 import { Container } from "@/components/ui/primitives";
 import { FAQ } from "@/content/offer";
+import { pageMeta, breadcrumbs } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Get a quote",
-  description: "Tell us about your place in Bengaluru and what you need. We reply with the questions that decide the quote.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Get a 360° virtual tour quote",
+  description:
+    "Tell us about your place, wherever it is in the world. We reply with the questions that decide the quote for your 360° virtual tour.",
+  path: "/contact",
+  image: "/og/contact.jpg",
+  imageAlt: "Get a quote for a 360° virtual tour from InnoAI Labs",
+});
 
 /** Three questions people ask before they write, answered from the FAQ. */
 const BEFORE = [
@@ -19,6 +25,7 @@ const BEFORE = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
       <section aria-labelledby="contact-title" className="bg-deep pt-6 pb-16 sm:pt-10 sm:pb-24">
         <QuoteDesk as="h1" title="Tell us about your place" breadcrumb />
       </section>

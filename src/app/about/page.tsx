@@ -6,12 +6,17 @@ import { ClosingCta, PageIntro } from "@/components/sections/shared";
 import { Camera, Code2, KeyRound, MapPin } from "lucide-react";
 import { Container, Tag, TextLink } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMeta, breadcrumbs } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMeta({
+  title: "About the team",
   description:
-    "InnoAI Labs is a Bengaluru team of software engineers from IIT BHU who build 360° tours and 3D property explorers as code you own.",
-};
+    "InnoAI Labs is a team of software engineers from IIT BHU, based in Bengaluru, who build 360° virtual tours and 3D property explorers for places worldwide.",
+  path: "/about",
+  image: "/og/about.jpg",
+  imageAlt: "InnoAI Labs, a 360° tour team based in Bengaluru, India",
+});
 
 const PRINCIPLES = [
   {
@@ -34,9 +39,10 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "About", path: "/about" }])} />
       <PageIntro
         eyebrow="About"
-        title="We build tours the way we build software"
+        title="We build 360° tours the way we build software"
         intro="InnoAI Labs is a small team in Bengaluru. We build AI systems, backends and websites, and 360° tours are where that work meets places people can walk into."
       />
 
@@ -101,7 +107,7 @@ export default function AboutPage() {
         <Container className="grid gap-10 py-20 sm:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
             <h2 id="where-title" className="text-[clamp(28px,3.2vw,40px)] text-fg">
-              Based in Bengaluru, India
+              Based in Bengaluru, working anywhere
             </h2>
             <p className="mt-4 inline-flex items-center gap-2 text-[15px] text-fg2">
               <MapPin size={16} strokeWidth={1.8} aria-hidden="true" className="text-accent-ink" />
@@ -109,9 +115,9 @@ export default function AboutPage() {
             </p>
           </div>
           <p className="max-w-[40rem] text-[18px] leading-[30px] text-fg2">
-            We work across the city, from the towers going up on the airport side to the older bungalows in the centre,
-            and across Karnataka on request. We have built tours for places well outside India too, so a place a few
-            hours&apos; drive away is not a problem.
+            Our team works from Bengaluru, India, and the place can be anywhere. Our live tours are of a clifftop venue and a
+            church in southern Italy and a residential estate in Miami. Tell us where your place is, and we will tell you
+            how we would cover it: a shoot on site, or an explorer built from your photos, renders and plans.
           </p>
         </Container>
       </section>

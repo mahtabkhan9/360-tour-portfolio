@@ -4,13 +4,18 @@ import { ClosingCta, FaqList, PageIntro } from "@/components/sections/shared";
 import { ProcessTimeline } from "@/components/process/ProcessTimeline";
 import { ButtonLink, Container } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
-import { PRICE_FACTORS } from "@/content/offer";
+import { FAQ, PRICE_FACTORS } from "@/content/offer";
+import { pageMeta, breadcrumbs, faqPage } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Process and pricing",
+export const metadata: Metadata = pageMeta({
+  title: "360° virtual tour process and pricing",
   description:
-    "How a 360° tour project runs, from the first message to going live, what decides the price, and answers to the questions clients ask.",
-};
+    "How a 360° virtual tour project runs, in India or abroad: from the first message to going live, what decides the price, and answers to common questions.",
+  path: "/process",
+  image: "/og/process.jpg",
+  imageAlt: "How a 360° virtual tour project runs, step by step",
+});
 
 /** How a written quote is laid out, using the real scope of the Cala dei Balcani tour. No amounts. */
 const QUOTE_LINES = [
@@ -31,9 +36,11 @@ const RECEIVE = [
 export default function ProcessPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Process", path: "/process" }])} />
+      <JsonLd data={faqPage(FAQ)} />
       <PageIntro
         eyebrow="Process and pricing"
-        title="How a project runs, and what you pay for"
+        title="How a 360° tour project runs, and what you pay for"
         intro="You know the places, the price and the delivery before we shoot. Nothing goes public until you have walked through it yourself."
       />
 

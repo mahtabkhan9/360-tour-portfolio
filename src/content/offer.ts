@@ -1,5 +1,5 @@
 /**
- * What we sell, who we sell it to in Bengaluru, how a project runs, and the
+ * What we sell, who we sell it to (anywhere in the world), how a project runs, and the
  * questions clients ask. Written for the owner or the sales head, not for
  * photographers: plain words, "you / your place", no jargon.
  */
@@ -13,7 +13,7 @@ export interface Sector {
   includes: string[];
   image: string;
   imageAlt: string;
-  /** Where the picture really comes from. None of these are Bengaluru shoots yet. */
+  /** Where the picture really comes from. Not every picture is from a project in that sector. */
   imageCaption: string;
   proof?: { slug: string; label: string };
 }
@@ -24,7 +24,7 @@ export const SECTORS: Sector[] = [
     name: "Developers and sample flats",
     short: "Let buyers abroad walk the sample flat before the site visit",
     problem:
-      "A good share of buyers for a Whitefield or Devanahalli project live in another city or another country. They shortlist from photos, then wait months for a trip home to see the flat.",
+      "A good share of buyers for a new residential project live in another city or another country. They shortlist from photos, then wait months for a trip home to see the flat.",
     answer:
       "Shoot the sample flat, the clubhouse and the view from the floors you are selling. If the tower is still going up, we build an explorer from your renders and plans instead.",
     includes: [
@@ -81,7 +81,7 @@ export const SECTORS: Sector[] = [
     name: "Offices and coworking",
     short: "Let teams shortlist your floor from their laptops",
     problem:
-      "Companies choosing a managed office in Bengaluru shortlist from a spreadsheet of options. The ones they can see properly are the ones that get the site visit.",
+      "Companies choosing a managed office shortlist from a spreadsheet of options. The ones they can see properly are the ones that get the site visit.",
     answer:
       "A tour of each floor plate, the cabins, meeting rooms and cafeteria, with the seat count on each space.",
     includes: [
@@ -266,6 +266,6 @@ export const FAQ = [
   },
   {
     q: "Where do you work?",
-    a: "We are based in Bengaluru and work across the city and Karnataka. We have also delivered tours abroad, so travel is not a problem; just ask.",
+    a: "Anywhere. Our team is based in Bengaluru (Bangalore), India, and our live tours are of places in Italy and the United States. Tell us where your place is and we will say how we would cover it.",
   },
 ];

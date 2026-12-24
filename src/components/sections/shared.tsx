@@ -64,17 +64,17 @@ export function ProcessSteps() {
         aria-hidden="true"
         className="absolute top-5 left-[10%] hidden h-[2px] origin-left bg-accent md:block"
         style={{ width: "80%" }}
-        initial={reduce ? false : { scaleX: 0 }}
-        animate={inView ? { scaleX: 1 } : undefined}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ scaleX: 0 }}
+        animate={inView || reduce ? { scaleX: 1 } : undefined}
+        transition={reduce ? { duration: 0 } : { duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
       />
       {PROCESS.map((s, i) => (
         <motion.li
           key={s.title}
           className="relative grid grid-cols-[44px_1fr] gap-4 md:block"
-          initial={reduce ? false : { opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.5, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+          animate={inView || reduce ? { opacity: 1, y: 0 } : undefined}
+          transition={reduce ? { duration: 0 } : { duration: 0.5, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="tabular relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 border-fg bg-accent text-[15px] font-semibold text-on-accent md:mx-auto">
             {i + 1}

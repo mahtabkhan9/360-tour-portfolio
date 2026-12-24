@@ -8,12 +8,17 @@ import { DayEvening } from "@/components/pano/DayEvening";
 import { ExplorerVisual, LanguagesVisual, TourVisual, WebVisual } from "@/components/services/ServiceVisuals";
 import { Container, TextLink } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMeta, breadcrumbs, serviceList } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMeta({
+  title: "360° virtual tour services, worldwide",
   description:
-    "360° virtual tours, day and evening tours, 3D property explorers, lead capture on your own domain, and tours in your visitors' languages. Bengaluru.",
-};
+    "360° virtual tours, day and evening tours, 3D property walkthroughs, lead capture and multilingual tours, for places anywhere in the world. Built in Bengaluru.",
+  path: "/services",
+  image: "/og/services.jpg",
+  imageAlt: "360° virtual tour services by InnoAI Labs",
+});
 
 const VISUAL: Record<string, ReactNode> = {
   tour: <TourVisual />,
@@ -33,9 +38,11 @@ const INCLUDED = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([{ name: "Services", path: "/services" }])} />
+      <JsonLd data={serviceList()} />
       <PageIntro
         eyebrow="Services"
-        title="What we make, and what each one is for"
+        title="360° tour services, and what each one is for"
         intro="Most projects combine two or three of these. A resort might need a tour with an evening set; a tower under construction needs an explorer now and a sample flat tour later."
       />
 
