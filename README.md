@@ -9,7 +9,7 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 ```
 
-The site address defaults to `https://360.aiinno.in` (metadata, canonical links, sitemap, robots, share images). Set `NEXT_PUBLIC_SITE_URL` only to override it for a preview deploy. Share images live in `public/og/`.
+The site address comes from `NEXT_PUBLIC_SITE_URL` if set, otherwise from the Vercel or Netlify production URL at build time (see `src/content/site.ts`). Link previews load the share images in `public/og/` from that address, so set `NEXT_PUBLIC_SITE_URL` when you add a custom domain.
 
 ## Pages
 

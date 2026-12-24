@@ -4,11 +4,26 @@
  * (see README → "Open questions").
  */
 
+/**
+ * Where the site is live. Link previews (WhatsApp, LinkedIn, X) load the share
+ * image from this address, so it must be the real one:
+ * 1. NEXT_PUBLIC_SITE_URL, if set (use it for a custom domain);
+ * 2. otherwise the production address Vercel or Netlify provides at build time;
+ * 3. otherwise localhost, for local development.
+ */
+function siteUrl() {
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const netlify = process.env.NETLIFY === "true" ? process.env.URL : undefined;
+  const url =
+    process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : undefined) || netlify || "http://localhost:3000";
+  return url.replace(/\/$/, "");
+}
+
 export const SITE = {
   name: "InnoAI Labs",
   product: "360° tours",
-  /** Production address. Override with NEXT_PUBLIC_SITE_URL (no trailing slash) for previews. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://360.aiinno.in").replace(/\/$/, ""),
+  /** The public address, used in share images, canonical links, the sitemap and robots.txt. */
+  url: siteUrl(),
   city: "Bengaluru",
   region: "Karnataka",
   country: "India",
