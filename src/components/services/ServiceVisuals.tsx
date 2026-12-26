@@ -98,15 +98,23 @@ export function LanguagesVisual() {
     <div className={`${frame} aspect-[4/3]`}>
       <Image src="/images/diptych-day-hall.webp" alt="" fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(27_28_30/0.7))]" />
-      <div role="group" aria-label="Tour language" className="absolute top-4 left-4 flex flex-wrap gap-1 rounded-full bg-ink/60 p-1 backdrop-blur-md">
+      {/* One row at every width: on narrow screens it scrolls sideways instead of wrapping out of its pill. */}
+      <div
+        role="group"
+        aria-label="Tour language"
+        className="absolute top-3 left-3 flex w-max max-w-[calc(100%-1.5rem)] gap-0.5 overflow-x-auto overscroll-x-contain rounded-full bg-ink/60 p-1 backdrop-blur-md [scrollbar-width:none] sm:top-4 sm:left-4 sm:max-w-[calc(100%-2rem)] sm:gap-1 [&::-webkit-scrollbar]:hidden"
+      >
         {LANGS.map((l) => (
           <button
             key={l.id}
             type="button"
             lang={l.id}
             aria-pressed={l.id === lang.id}
-            onClick={() => setLang(l)}
-            className={`rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
+            onClick={(e) => {
+              setLang(l);
+              e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+            }}
+            className={`shrink-0 rounded-full px-2.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors duration-200 sm:px-3 sm:text-[13px] ${
               l.id === lang.id ? "bg-white text-ink" : "text-white/85 hover:text-white"
             }`}
           >

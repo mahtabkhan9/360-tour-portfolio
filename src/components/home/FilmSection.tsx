@@ -188,16 +188,12 @@ export function FilmSection() {
                   ended ? "Play the film again" : "Play the InnoAI Labs 360° film, 1 minute 23 seconds, with sound"
                 }
               >
-                <span className="flex items-center gap-3 rounded-full bg-accent py-2.5 pr-6 pl-2.5 text-[15px] font-semibold text-on-accent shadow-[0_14px_34px_rgb(0_0_0/0.4)] transition-transform duration-200 ease-calm group-hover:scale-[1.04] group-focus-visible:ring-4 group-focus-visible:ring-accent/40 sm:py-3 sm:pl-3 sm:text-[16px]">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-fg text-accent sm:h-12 sm:w-12">
-                    {ended ? (
-                      <RotateCcw size={20} strokeWidth={2.2} aria-hidden="true" />
-                    ) : (
-                      <Play size={20} strokeWidth={2.4} aria-hidden="true" className="translate-x-[1px] fill-current" />
-                    )}
-                  </span>
-                  {ended ? "Watch again" : "Play film"}
-                  <span className="font-medium text-on-accent/65">1:23</span>
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-on-accent shadow-[0_0_0_8px_rgb(242_179_27/0.22),0_14px_34px_rgb(0_0_0/0.4)] transition-transform duration-200 ease-calm group-hover:scale-[1.06] group-focus-visible:ring-4 group-focus-visible:ring-page/70 sm:h-20 sm:w-20">
+                  {ended ? (
+                    <RotateCcw size={28} strokeWidth={2.3} aria-hidden="true" />
+                  ) : (
+                    <Play size={28} strokeWidth={2.4} aria-hidden="true" className="translate-x-[2px] fill-current" />
+                  )}
                 </span>
               </button>
             ) : null}
