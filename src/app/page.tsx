@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Code2, Globe2, Languages, MoonStar, Rotate3d, Building2 } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
+import { FilmSection } from "@/components/home/FilmSection";
 import { DayEvening } from "@/components/pano/DayEvening";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { FaqList, PriceFactors, ProcessSteps, ProjectCard } from "@/components/sections/shared";
@@ -44,6 +45,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      {/* The promo film */}
+      <FilmSection />
 
       {/* Where we are */}
       <section aria-label="InnoAI Labs in numbers" className="border-t border-line">
