@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 export const metadata: Metadata = pageMeta({
   title: "About the team",
   description:
-    "InnoAI Labs is a team of software engineers from IIT BHU, based in Bengaluru, who build 360° virtual tours and 3D property explorers for places worldwide.",
+    "InnoAI Labs is a team of software engineers from IIT, based in Bengaluru, who build 360° virtual tours and 3D property explorers for places worldwide.",
   path: "/about",
   image: "/og/about.jpg",
   imageAlt: "InnoAI Labs, a 360° tour team based in Bengaluru, India",

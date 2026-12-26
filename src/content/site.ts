@@ -35,12 +35,11 @@ export const SITE = {
 export const CONTACT = {
   email: "kumaravinash.job@gmail.com",
   /** Set to an E.164 number without "+" (e.g. "919800000000") to show WhatsApp and call buttons. */
-  whatsappNumber: null as string | null,
-  phoneDisplay: null as string | null,
+  whatsappNumber: "919229529319" as string | null,
+  phoneDisplay: "+91 92295 29319" as string | null,
 };
 
 export const SOCIAL = {
-  github: "https://github.com/aiinno-labs",
   linkedin: "https://www.linkedin.com/in/avinash-kumar-5270a3212/",
 };
 

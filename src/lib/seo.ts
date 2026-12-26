@@ -74,6 +74,7 @@ export function organizationGraph() {
         description:
           "360° virtual tours and 3D property explorers for sample flats, hotels and resorts, wedding venues, offices, campuses and heritage sites, anywhere in the world. Based in Bengaluru, India.",
         email: CONTACT.email,
+        ...(CONTACT.whatsappNumber ? { telephone: `+${CONTACT.whatsappNumber}` } : {}),
         address: {
           "@type": "PostalAddress",
           addressLocality: SITE.city,
@@ -89,7 +90,6 @@ export function organizationGraph() {
           jobTitle: "AI and backend engineer",
           sameAs: [SOCIAL.linkedin],
         },
-        sameAs: [SOCIAL.github],
         knowsAbout: [
           "360° virtual tours",
           "3D property walkthroughs",

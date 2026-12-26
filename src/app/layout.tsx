@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { SITE, SOCIAL } from "@/content/site";
 import { BRAND, KEYWORDS, organizationGraph, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -14,7 +15,7 @@ const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["l
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz"], display: "swap" });
 
 const description =
-  "360° virtual tours and 3D property walkthroughs for sample flats, hotels, wedding venues and campuses, anywhere in the world. Built in Bengaluru, India.";
+  "360° virtual tours and 3D property walkthroughs for sample flats, hotels, wedding venues and campuses, anywhere in the world. Built by a team from IIT in Bengaluru, India.";
 
 const home = pageMeta({
   title: "360° virtual tours worldwide · InnoAI Labs 360°, Bengaluru, India",
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <main id="main">{children}</main>
         <Footer />
+        <WhatsAppFloat />
         <JsonLd data={organizationGraph()} />
       </body>
     </html>

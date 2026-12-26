@@ -12,13 +12,15 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PROJECTS } from "@/content/projects";
 import { SECTORS, SERVICES } from "@/content/offer";
 import { TEAM } from "@/content/team";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, ORG_ID } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE } from "@/content/site";
 
 export const metadata: Metadata = pageMeta({
   title: "360° virtual tours worldwide · InnoAI Labs 360°, Bengaluru, India",
   absoluteTitle: true,
   description:
-    "360° virtual tours and 3D property walkthroughs for sample flats, hotels, wedding venues and campuses, anywhere in the world. Built in Bengaluru, India.",
+    "360° virtual tours and 3D property walkthroughs for sample flats, hotels, wedding venues and campuses, anywhere in the world. Built by a team from IIT in Bengaluru, India.",
   path: "/",
   image: "/og/home.jpg",
   imageAlt: "InnoAI Labs 360°: virtual tours for places anywhere in the world",
@@ -48,6 +50,21 @@ export default function Home() {
 
       {/* The promo film */}
       <FilmSection />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: "InnoAI Labs 360°: what we build",
+          description:
+            "A 360° virtual tour, the same place by day and evening, a 3D property explorer for developers, and how an enquiry from the tour reaches your team.",
+          thumbnailUrl: `${SITE.url}/video/innoai-360-film-poster.webp`,
+          contentUrl: `${SITE.url}/video/innoai-360-film.mp4`,
+          uploadDate: "2026-12-26",
+          duration: "PT1M23S",
+          inLanguage: "en",
+          publisher: { "@id": ORG_ID },
+        }}
+      />
 
       {/* Where we are */}
       <section aria-label="InnoAI Labs in numbers" className="border-t border-line">
@@ -220,7 +237,7 @@ export default function Home() {
             </h2>
             <p className="mt-4 text-[17px] leading-7 text-fg2">
               Most tour companies upload photos to a platform you rent every month. We are software engineers from{" "}
-              <strong className="font-semibold text-fg">IIT BHU</strong>, and we write the tour as code, so it can
+              <strong className="font-semibold text-fg">IIT</strong>, and we write the tour as code, so it can
               live on your domain, send leads to the tools your team already uses, and keep working without a
               subscription.
             </p>

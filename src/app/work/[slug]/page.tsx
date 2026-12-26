@@ -98,7 +98,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </div>
           <div className="relative mt-10 aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-ink sm:aspect-[16/8]">
             {p.pano ? (
-              <CasePano pano={p.pano} yaw={p.panoYaw ?? 0.5} label={p.name} poster={p.cover} />
+              <CasePano pano={p.pano} yaw={p.panoYaw ?? 0.5} label={p.name} poster={p.cover} posterAlt={p.coverAlt} />
             ) : (
               <Image
                 src={p.heroImage ?? p.cover}

@@ -31,7 +31,7 @@ export function QuoteDesk({
       <aside className="relative isolate overflow-hidden rounded-[20px] bg-ink text-white lg:sticky lg:top-[92px]">
         <Image
           src="/images/hero-2-terrace-evening.webp"
-          alt=""
+          alt="A stone terrace at night under strings of lights with a white gazebo, at Cala dei Balcani in Puglia"
           fill
           sizes="(min-width: 1024px) 40vw, 100vw"
           className="-z-10 object-cover"

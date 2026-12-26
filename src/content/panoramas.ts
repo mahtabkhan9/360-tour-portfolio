@@ -31,6 +31,7 @@ export const HERO_PLACES = [
     label: "Above Cala dei Balcani",
     meta: "Aerial, day",
     thumb: "/images/hero-4-coast-day.webp",
+    alt: "Cala dei Balcani in Puglia from the air: white houses, a pine wood and the Adriatic Sea",
   },
   {
     id: "nave",
@@ -40,6 +41,7 @@ export const HERO_PLACES = [
     label: "Spirito Santo, the nave",
     meta: "Interior",
     thumb: "/images/hero-3-church-nave.webp",
+    alt: "The white baroque nave of Chiesa dello Spirito Santo, looking down to the main altar",
   },
   {
     id: "terrace",
@@ -49,6 +51,7 @@ export const HERO_PLACES = [
     label: "The terrace after sunset",
     meta: "Evening",
     thumb: "/images/hero-2-terrace-evening.webp",
+    alt: "The stone terrace at Cala dei Balcani at night, under strings of lights with a white gazebo",
   },
 ] as const;
 

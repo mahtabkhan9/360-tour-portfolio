@@ -131,7 +131,7 @@ export function FilmSection() {
             <h2 id="film-title" className="text-[clamp(28px,3.2vw,40px)]">
               See what we build, in under a minute and a half
             </h2>
-            <p className="mt-4 max-w-[34rem] text-[17px] leading-7 text-page/75">
+            <p id="film-desc" className="mt-4 max-w-[34rem] text-[17px] leading-7 text-page/75">
               A 360° tour, the same place by day and evening, a 3D explorer for developers, and how an enquiry reaches
               your team. Captions are on, and it plays with sound.
             </p>
@@ -149,6 +149,9 @@ export function FilmSection() {
               ref={video}
               className="block aspect-video w-full"
               poster="/video/innoai-360-film-poster.webp"
+              aria-label="InnoAI Labs 360° film: 360° virtual tours, day and evening tours and 3D property explorers, 1 minute 23 seconds"
+              aria-describedby="film-desc"
+              title="InnoAI Labs 360°: what we build"
               preload="none"
               playsInline
               onClick={toggle}

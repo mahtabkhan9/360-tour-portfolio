@@ -6,14 +6,26 @@ import type { PanoSource } from "@/content/panoramas";
 import { PanoViewer } from "@/components/pano/PanoViewer";
 
 /** Full-bleed panorama at the top of a case study, with the cover as its poster. */
-export function CasePano({ pano, yaw, label, poster }: { pano: PanoSource; yaw: number; label: string; poster: string }) {
+export function CasePano({
+  pano,
+  yaw,
+  label,
+  poster,
+  posterAlt,
+}: {
+  pano: PanoSource;
+  yaw: number;
+  label: string;
+  poster: string;
+  posterAlt: string;
+}) {
   const [ready, setReady] = useState(false);
   const [layers] = useState(() => [pano]);
   return (
     <>
       <Image
         src={poster}
-        alt=""
+        alt={posterAlt}
         fill
         priority
         sizes="100vw"
