@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Instrument_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SITE, SOCIAL } from "@/content/site";
@@ -8,8 +8,10 @@ import { BRAND, KEYWORDS, organizationGraph, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import "./globals.css";
 
-/** One family for everything: Instrument Sans, a sober grotesque with a little character. */
+/** Body and interface text: Instrument Sans, a sober grotesque with a little character. */
 const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"], display: "swap" });
+/** Headings and big figures: Bricolage Grotesque, with its optical-size axis so large type tightens up. */
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz"], display: "swap" });
 
 const description =
   "360° virtual tours and 3D property walkthroughs for sample flats, hotels, wedding venues and campuses, anywhere in the world. Built in Bengaluru, India.";
@@ -50,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${instrument.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${instrument.variable} ${bricolage.variable} antialiased`} suppressHydrationWarning>
       <body className="min-h-screen bg-page text-fg" suppressHydrationWarning>
         <a
           href="#main"

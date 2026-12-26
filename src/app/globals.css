@@ -29,6 +29,7 @@
   --color-on-image-2: rgb(255 255 255 / 0.82);
 
   --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
 
   --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -47,14 +48,15 @@ body {
   line-height: 1.6;
 }
 
-/* Headings: one family, set solid and slightly tight. Sentence case throughout. */
+/* Headings: Bricolage Grotesque, set solid and tight. Sentence case throughout. */
 @layer base {
   h1,
   h2,
   h3,
   h4 {
-    font-weight: 600;
-    letter-spacing: -0.022em;
+    font-family: var(--font-display);
+    font-weight: 650;
+    letter-spacing: -0.028em;
     line-height: 1.1;
     text-wrap: balance;
   }

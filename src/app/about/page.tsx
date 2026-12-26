@@ -109,7 +109,7 @@ export default function AboutPage() {
                   <div key={f.label}>
                     <dt className="sr-only">{f.label}</dt>
                     <dd>
-                      <span className="block text-[40px] leading-none font-semibold tracking-[-0.02em] text-accent">
+                      <span className="block text-[40px] font-display leading-none font-semibold tracking-[-0.02em] text-accent">
                         {f.value}
                       </span>
                       <span className="mt-2 block text-[14px] leading-5 text-page/65">{f.label}</span>

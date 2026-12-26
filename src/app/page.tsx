@@ -62,7 +62,7 @@ export default function Home() {
               >
                 <dt className="sr-only">{r.label}</dt>
                 <dd>
-                  <span className="block text-[clamp(30px,3.4vw,44px)] leading-none font-semibold tracking-[-0.02em] text-fg">
+                  <span className="block text-[clamp(30px,3.4vw,44px)] font-display leading-none font-semibold tracking-[-0.02em] text-fg">
                     {r.value}
                   </span>
                   <span className="mt-3 block text-[15px] leading-6 text-fg2">{r.label}</span>
