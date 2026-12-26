@@ -54,7 +54,7 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {NAV.filter((n) => n.href !== "/contact").map((item) => {
+            {[{ href: "/", label: "Home" }, ...NAV.filter((n) => n.href !== "/contact")].map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <li key={item.href}>

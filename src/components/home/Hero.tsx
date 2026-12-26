@@ -39,8 +39,8 @@ export function Hero() {
           </motion.h1>
           <motion.p {...enter(0.08)} className="mt-6 max-w-[34rem] text-[18px] leading-[1.6] text-fg2">
             We photograph your place from every spot a visitor would stop and join it into a tour that opens on any
-            phone. Buyers, guests and families walk through before they visit. Our team is in Bengaluru; your place can be
-            anywhere in the world.
+            phone. We have built tours for 10+ clients in Italy and are now bringing them to India. Our team is based in
+            Bengaluru, and your place can be anywhere in the world.
           </motion.p>
           <motion.div {...enter(0.16)} className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/contact">Get a quote</ButtonLink>

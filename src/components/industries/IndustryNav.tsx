@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { SECTORS } from "@/content/offer";
 
-/** Sticky chips for each industry; the one you are reading is highlighted. */
+/** Chips for each industry at the top of the page; tapping one jumps to it. */
 export function IndustryNav() {
   const [active, setActive] = useState<string | null>(null);
   const bar = useRef<HTMLDivElement>(null);
@@ -35,8 +35,11 @@ export function IndustryNav() {
   }, [active]);
 
   return (
-    <nav aria-label="Industries on this page" className="sticky top-[68px] z-30 border-b border-line bg-page/95 backdrop-blur-md">
-      <div ref={bar} className="mx-auto flex w-full max-w-[1280px] gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:px-8 lg:px-10">
+    <nav aria-label="Industries on this page" className="border-b border-line bg-page">
+      <div
+        ref={bar}
+        className="mx-auto flex w-full max-w-[1280px] gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:px-8 lg:flex-wrap lg:overflow-visible lg:px-10"
+      >
         {SECTORS.map((s) => {
           const on = s.id === active;
           return (

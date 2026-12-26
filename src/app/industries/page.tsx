@@ -35,7 +35,7 @@ export default function IndustriesPage() {
           key={s.id}
           id={s.id}
           aria-labelledby={`${s.id}-title`}
-          className={`scroll-mt-[132px] ${i % 2 ? "bg-deep" : ""} border-b border-line`}
+          className={`scroll-mt-[84px] ${i % 2 ? "bg-deep" : ""} border-b border-line`}
         >
           <Container className="py-14 sm:py-20">
             <Reveal>
@@ -45,7 +45,7 @@ export default function IndustriesPage() {
                     src={s.image}
                     alt={s.imageAlt}
                     fill
-                    sizes="(min-width: 1280px) 1200px, 100vw"
+                    sizes="(min-width: 1280px) 1200px, (min-width: 640px) 100vw, 135vw"
                     className="object-cover"
                     priority={i === 0}
                   />

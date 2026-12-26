@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { TEAM } from "@/content/team";
 import { SITE } from "@/content/site";
 import { ClosingCta, PageIntro } from "@/components/sections/shared";
 import { Camera, Code2, KeyRound, MapPin } from "lucide-react";
-import { Container, Tag, TextLink } from "@/components/ui/primitives";
+import { Container, SchoolBadge, Tag, TextLink } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMeta, breadcrumbs } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -17,6 +16,12 @@ export const metadata: Metadata = pageMeta({
   image: "/og/about.jpg",
   imageAlt: "InnoAI Labs, a 360° tour team based in Bengaluru, India",
 });
+
+/** From Antonio's own site (antonio-cantoro/src/constants/content/en.ts). */
+const ANTONIO_FACTS = [
+  { value: "30+", label: "years taking photos" },
+  { value: "3rd", label: "generation of photographers" },
+];
 
 const PRINCIPLES = [
   {
@@ -52,35 +57,68 @@ export default function AboutPage() {
             Who you work with
           </h2>
           {TEAM.map((m) => (
-            <Reveal
-              key={m.name}
-              className="mt-10 grid overflow-hidden rounded-[20px] border border-line bg-card md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
-            >
-              <div className="relative aspect-[4/5] bg-raised md:aspect-auto md:min-h-[440px]">
-                <Image src={m.photo} alt={`Portrait of ${m.name}`} fill sizes="(min-width: 768px) 480px, 100vw" className="object-cover object-top" />
-              </div>
-              <div className="flex flex-col p-7 sm:p-10 lg:p-12">
-                <h3 className="text-[clamp(26px,2.6vw,34px)] text-fg">{m.name}</h3>
-                <p className="mt-2 text-[16px] font-medium text-fg2">
-                  {m.role}, {m.school}
-                </p>
-                <p className="mt-6 max-w-[34rem] text-[17px] leading-7 text-fg2">{m.note}</p>
-                <p className="mt-8 text-[14px] font-semibold text-fg">Worked with</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {m.background.map((b) => (
-                    <li key={b}>
-                      <Tag className="bg-deep px-3 py-1.5 text-[14px] text-fg">{b}</Tag>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-10 border-t border-line pt-6 md:mt-auto">
-                  <TextLink href={m.link} external>
-                    {m.name.split(" ")[0]} on LinkedIn
-                  </TextLink>
+            <Reveal key={m.name} className="mt-10 rounded-[20px] border border-line bg-card">
+              <div className="grid gap-10 p-7 sm:p-10 md:grid-cols-2 md:gap-14 lg:p-12">
+                <div>
+                  <h3 className="text-[clamp(26px,2.6vw,34px)] text-fg">{m.name}</h3>
+                  <p className="mt-3 flex flex-wrap items-center gap-2.5 text-[16px] font-medium text-fg2">
+                    {m.role}
+                    <SchoolBadge school={m.school} className="text-[14px]" />
+                  </p>
+                  <p className="mt-6 max-w-[34rem] text-[17px] leading-7 text-fg2">{m.note}</p>
+                </div>
+                <div className="flex flex-col md:border-l md:border-line md:pl-14">
+                  <p className="text-[14px] font-semibold text-fg">Worked with</p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {m.background.map((b) => (
+                      <li key={b}>
+                        <Tag className="bg-deep px-3 py-1.5 text-[14px] text-fg">{b}</Tag>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-10 border-t border-line pt-6 md:mt-auto">
+                    <TextLink href={m.link} external>
+                      {m.name.split(" ")[0]} on LinkedIn
+                    </TextLink>
+                  </div>
                 </div>
               </div>
             </Reveal>
           ))}
+        </Container>
+      </section>
+
+      <section aria-labelledby="photographer-title" className="bg-fg text-page">
+        <Container className="py-20 sm:py-28">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div>
+              <h2 id="photographer-title" className="text-[clamp(28px,3.2vw,40px)]">
+                The photographer on our shoots
+              </h2>
+              <p className="mt-6 text-[22px] font-semibold">Antonio Cantoro</p>
+              <p className="mt-1 text-[15px] text-page/65">Professional photographer, Supersano, Puglia, Italy</p>
+            </div>
+            <div>
+              <p className="max-w-[40rem] text-[18px] leading-[30px] text-page/80">
+                Antonio has been taking pictures for more than thirty years and is the third generation of his family to
+                do it. He guides the camera work on our tours: where each shot is taken from, which light to wait for,
+                and how the day and evening sets match.
+              </p>
+              <dl className="mt-8 grid grid-cols-2 gap-6 border-t border-page/15 pt-6 sm:flex sm:gap-12">
+                {ANTONIO_FACTS.map((f) => (
+                  <div key={f.label}>
+                    <dt className="sr-only">{f.label}</dt>
+                    <dd>
+                      <span className="block text-[40px] leading-none font-semibold tracking-[-0.02em] text-accent">
+                        {f.value}
+                      </span>
+                      <span className="mt-2 block text-[14px] leading-5 text-page/65">{f.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -115,9 +153,10 @@ export default function AboutPage() {
             </p>
           </div>
           <p className="max-w-[40rem] text-[18px] leading-[30px] text-fg2">
-            Our team works from Bengaluru, India, and the place can be anywhere. Our live tours are of a clifftop venue and a
-            church in southern Italy and a residential estate in Miami. Tell us where your place is, and we will tell you
-            how we would cover it: a shoot on site, or an explorer built from your photos, renders and plans.
+            Our team works from Bengaluru, India, and the place can be anywhere. We have built tours for 10+ clients,
+            most of them in Italy, and we are now expanding in India. Our live tours include a clifftop venue and a
+            church in southern Italy and a residential estate in Miami. Tell us where your place is, and we will tell
+            you how we would cover it: a shoot on site, or an explorer built from your photos, renders and plans.
           </p>
         </Container>
       </section>

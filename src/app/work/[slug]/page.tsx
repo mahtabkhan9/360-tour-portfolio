@@ -44,6 +44,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
   const i = PROJECTS.indexOf(p);
   const next = PROJECTS[(i + 1) % PROJECTS.length];
+  // Two photos sit side by side; three or more use the large-plus-two layout.
+  const pair = p.gallery.length === 2;
 
   return (
     <>
@@ -98,7 +100,14 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             {p.pano ? (
               <CasePano pano={p.pano} yaw={p.panoYaw ?? 0.5} label={p.name} poster={p.cover} />
             ) : (
-              <Image src={p.cover} alt={p.coverAlt} fill priority sizes="100vw" className="object-cover" />
+              <Image
+                src={p.heroImage ?? p.cover}
+                alt={p.coverAlt}
+                fill
+                priority
+                sizes="(min-width: 1280px) 1440px, 200vw"
+                className="object-cover"
+              />
             )}
           </div>
         </Container>
@@ -150,12 +159,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       {p.gallery.length ? (
         <section>
           <Container className="py-16 sm:py-20">
-            <div className="grid gap-4 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:grid-rows-2">
+            <div
+              className={`grid gap-4 ${
+                pair ? "md:grid-cols-2" : "md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:grid-rows-2"
+              }`}
+            >
               {p.gallery.map((g, k) => (
-                <figure key={g.src} className={k === 0 ? "md:row-span-2" : ""}>
+                <figure key={g.src} className={k === 0 && !pair ? "md:row-span-2" : ""}>
                   <div
                     className={`relative overflow-hidden rounded-[16px] bg-raised ${
-                      k === 0 ? "aspect-[4/3] md:aspect-auto md:h-full md:min-h-[480px]" : "aspect-[16/10]"
+                      k === 0 && !pair ? "aspect-[4/3] md:aspect-auto md:h-full md:min-h-[480px]" : "aspect-[16/10]"
                     }`}
                   >
                     <Image src={g.src} alt={g.alt} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />

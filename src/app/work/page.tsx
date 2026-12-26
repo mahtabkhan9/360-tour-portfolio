@@ -41,7 +41,7 @@ export default function WorkPage() {
                       src={p.cover}
                       alt={p.coverAlt}
                       fill
-                      sizes="(min-width: 1024px) 720px, 100vw"
+                      sizes="(min-width: 1024px) 960px, 100vw"
                       className="object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
                     />
                   </div>

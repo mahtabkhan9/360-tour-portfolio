@@ -24,7 +24,7 @@ export function ProjectCard({ project, index = 0, large = false }: { project: Pr
             src={project.cover}
             alt={project.coverAlt}
             fill
-            sizes={large ? "(min-width: 1280px) 800px, 100vw" : "(min-width: 1024px) 400px, 100vw"}
+            sizes={large ? "(min-width: 1280px) 800px, 100vw" : "(min-width: 1024px) 560px, 135vw"}
             className="object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
           />
           <Tag className="absolute top-3 left-3 bg-white/92 text-fg">{project.kind}</Tag>

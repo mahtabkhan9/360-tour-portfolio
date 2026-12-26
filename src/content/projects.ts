@@ -26,6 +26,8 @@ export interface Project {
   /** The live experience shown in the in-page player. */
   embed: string;
   credit?: string;
+  /** A wider image for the case study header when it differs from the 4:3 card cover. */
+  heroImage?: string;
   /** What a client of the same kind would take from this project. */
   takeaway: { sector: string; body: string };
 }
@@ -90,7 +92,6 @@ export const PROJECTS: Project[] = [
     ],
     links: [{ label: "Open the tour", href: "https://aiinno-labs.github.io/Tour-Virtuale/" }],
     embed: "https://aiinno-labs.github.io/Tour-Virtuale/",
-    credit: "Photography by Antonio Cantoro",
     takeaway: {
       sector: "For wedding venues, resorts and banquet halls",
       body: "Families planning a wedding often choose the venue from another city or another country. A day and evening tour answers the two questions they ask first: how big is it, and what does it look like at night.",
@@ -151,7 +152,6 @@ export const PROJECTS: Project[] = [
     ],
     links: [{ label: "Open the tour", href: "https://chiesa-spirito-santo-botrugno.vercel.app/" }],
     embed: "https://chiesa-spirito-santo-botrugno.vercel.app/",
-    credit: "Photography by Antonio Cantoro",
     takeaway: {
       sector: "For temples, churches, museums and heritage buildings",
       body: "Heritage sites draw visitors who arrive knowing nothing about them. A tour with close-ups and history in their own language does the explaining before and after the visit.",
@@ -165,8 +165,9 @@ export const PROJECTS: Project[] = [
     summary: "A 3D property explorer that goes from the island to one floor of one home",
     brief:
       "A luxury residential project sold to buyers who rarely fly in for a first look. The explorer starts with a flyby of the estate, lets buyers pick a residence and a floor, and ends with a guided virtual tour and a request for a visit.",
-    cover: "/images/tour-fisher-island.webp",
-    coverAlt: "The Fisher Island residences from the air, over the bay",
+    cover: "/images/mansions-aerial-card.webp",
+    heroImage: "/images/mansions-aerial.webp",
+    coverAlt: "The Fisher Island residences from the air, with the marina and the bay behind",
     facts: [
       { label: "Views", value: "3D flyby" },
       { label: "Floor plans", value: "Interactive" },
@@ -191,7 +192,18 @@ export const PROJECTS: Project[] = [
         body: "Content sits in a CMS in English and Russian, so the team updates prices and copy without touching code.",
       },
     ],
-    gallery: [],
+    gallery: [
+      {
+        src: "/images/mansions-residence-pool.webp",
+        alt: "A white residence with a rooftop pergola, seen across the lit pool in the evening",
+        caption: "A residence across the pool, evening",
+      },
+      {
+        src: "/images/mansions-residence-dusk.webp",
+        alt: "A three-storey residence with lit balconies and a pergola under a pink dusk sky",
+        caption: "The street side at dusk",
+      },
+    ],
     links: [
       { label: "Explore in 3D", href: "https://mansions.vexos.app/en/3d/" },
       {

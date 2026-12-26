@@ -107,6 +107,15 @@ export function Tag({ children, className = "" }: { children: ReactNode; classNa
   );
 }
 
+/** The team's college, set a little louder than the text around it (marigold fill, dark text). */
+export function SchoolBadge({ school, className = "" }: { school: string; className?: string }) {
+  return (
+    <span className={`inline-flex items-center rounded-[6px] bg-accent px-2 py-0.5 text-[13px] font-bold leading-5 tracking-[0.01em] text-on-accent ${className}`}>
+      {school}
+    </span>
+  );
+}
+
 /** A short kicker above a section title on inner pages. Used sparingly. */
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <p className={`text-[14px] font-semibold leading-5 text-accent-ink ${className}`}>{children}</p>;

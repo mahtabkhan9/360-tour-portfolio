@@ -41,14 +41,14 @@ export function TourVisual() {
   );
 }
 
-/** The 3D explorer's opening screen. */
+/** The estate flyby from the 3D explorer. */
 export function ExplorerVisual() {
   return (
     <figure>
       <div className={`${frame} aspect-[4/3]`}>
-        <Image src="/images/tour-fisher-island.webp" alt="Opening screen of the Fisher Island 3D explorer" fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
+        <Image src="/images/mansions-aerial-card.webp" alt="The Fisher Island estate from the air, in the 3D explorer" fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
       </div>
-      <figcaption className="mt-3 text-[13px] text-muted">Opening screen of the Fisher Island explorer, Miami</figcaption>
+      <figcaption className="mt-3 text-[13px] text-muted">The estate flyby in the Fisher Island explorer, Miami</figcaption>
     </figure>
   );
 }

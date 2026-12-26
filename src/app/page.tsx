@@ -6,7 +6,7 @@ import { Hero } from "@/components/home/Hero";
 import { DayEvening } from "@/components/pano/DayEvening";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { FaqList, PriceFactors, ProcessSteps, ProjectCard } from "@/components/sections/shared";
-import { ButtonLink, Container, SectionHead, TextLink } from "@/components/ui/primitives";
+import { ButtonLink, Container, SchoolBadge, SectionHead, TextLink } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
 import { PROJECTS } from "@/content/projects";
 import { SECTORS, SERVICES } from "@/content/offer";
@@ -23,6 +23,14 @@ export const metadata: Metadata = pageMeta({
   imageAlt: "InnoAI Labs 360°: virtual tours for places anywhere in the world",
 });
 
+/** Facts from the team: client count, where we work today and where we are growing. */
+const REACH = [
+  { value: "10+", label: "clients we have built tours for" },
+  { value: "Italy", label: "where our live tours run today" },
+  { value: "India", label: "where we are expanding now" },
+  { value: "Worldwide", label: "from our base in Bengaluru, India" },
+];
+
 const SERVICE_ICONS: Record<string, typeof Rotate3d> = {
   tour: Rotate3d,
   "day-evening": MoonStar,
@@ -36,6 +44,30 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      {/* Where we are */}
+      <section aria-label="InnoAI Labs in numbers" className="border-t border-line">
+        <Container>
+          <dl className="grid grid-cols-2 lg:grid-cols-4">
+            {REACH.map((r, i) => (
+              <div
+                key={r.value}
+                className={`py-7 sm:py-9 ${i % 2 === 1 ? "border-l border-line pl-5 sm:pl-8" : "pr-5 sm:pr-8"} ${
+                  i > 1 ? "border-t border-line lg:border-t-0" : ""
+                } ${i > 0 ? "lg:border-l lg:border-line lg:pl-8" : ""}`}
+              >
+                <dt className="sr-only">{r.label}</dt>
+                <dd>
+                  <span className="block text-[clamp(30px,3.4vw,44px)] leading-none font-semibold tracking-[-0.02em] text-fg">
+                    {r.value}
+                  </span>
+                  <span className="mt-3 block text-[15px] leading-6 text-fg2">{r.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
 
       {/* Recent tours */}
       <section aria-labelledby="work-title" className="border-t border-line bg-deep">
@@ -72,7 +104,7 @@ export default function Home() {
                       src={s.image}
                       alt={s.imageAlt}
                       fill
-                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 480px, (min-width: 640px) 60vw, 120vw"
                       className="object-cover transition-transform duration-700 ease-calm group-hover:scale-[1.03]"
                     />
                   </div>
@@ -183,7 +215,8 @@ export default function Home() {
               Built by software engineers, not a tour platform
             </h2>
             <p className="mt-4 text-[17px] leading-7 text-fg2">
-              Most tour companies upload photos to a platform you rent every month. We write the tour as code, so it can
+              Most tour companies upload photos to a platform you rent every month. We are software engineers from{" "}
+              <strong className="font-semibold text-fg">IIT BHU</strong>, and we write the tour as code, so it can
               live on your domain, send leads to the tools your team already uses, and keep working without a
               subscription.
             </p>
@@ -196,14 +229,12 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <Reveal className="flex flex-col gap-6 rounded-[16px] border border-line bg-card p-6 sm:flex-row sm:p-8">
-            <div className="relative h-40 w-32 shrink-0 overflow-hidden rounded-[12px] bg-raised">
-              <Image src={lead.photo} alt={lead.name} fill sizes="128px" className="object-cover" />
-            </div>
+          <Reveal className="rounded-[16px] border border-line bg-card p-6 sm:p-8">
             <div>
               <p className="text-[20px] font-semibold text-fg">{lead.name}</p>
-              <p className="text-[15px] text-fg2">
-                {lead.role}, {lead.school}
+              <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[15px] text-fg2">
+                {lead.role}
+                <SchoolBadge school={lead.school} />
               </p>
               <p className="mt-3 text-[15px] leading-6 text-fg2">{lead.note}</p>
               <p className="mt-3 text-[14px] text-muted">Before: {lead.background.join(", ")}</p>
